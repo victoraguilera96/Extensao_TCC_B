@@ -599,6 +599,7 @@ window.addEventListener('message', (ev) => {
     const msg = ev.data;
     if (!msg || msg.acao !== 'CARREGAR_DADOS_DIRETO' || !msg.dados || typeof msg.dados !== 'object') return;
     estado.amostra = null;
+    estado.arquivoLocal = null;
     $('info-amostra').textContent = '';
     const limpos = sanitizarDados(msg.dados);
     limpos.textosLinks = sanitizarTextosLinks(msg.dados.textosLinks, limpos.urls);
@@ -2119,6 +2120,68 @@ function resolverNomeAmostra(texto) {
     return /^[\w.-]+$/.test(n) && !n.includes('..') ? n : '';
 }
  
+// -------------------------------------------------------------
+// Arquivo .eml do computador (botão ou arrastar e soltar)
+// O arquivo é lido só como texto, no próprio navegador: nada é enviado.
+// -------------------------------------------------------------
+const TAMANHO_MAX_EML = 10 * 1024 * 1024; // 10 MB
+
+async function carregarArquivoEml(arquivo) {
+    if (!arquivo) return;
+    if (!/\.(eml|txt)$/i.test(arquivo.name) && arquivo.type !== 'message/rfc822') {
+        infoAmostra(`"${limparTexto(arquivo.name, 80)}" não parece um e-mail (.eml).`);
+        return;
+    }
+    if (arquivo.size > TAMANHO_MAX_EML) {
+        infoAmostra(`Arquivo muito grande (${(arquivo.size / 1048576).toFixed(1)} MB). Limite: 10 MB.`);
+        return;
+    }
+    let texto;
+    try {
+        texto = await arquivo.text();
+    } catch (e) {
+        infoAmostra(`Não foi possível ler "${limparTexto(arquivo.name, 80)}": ${e.message}`);
+        return;
+    }
+    const dados = SOCParser.analisarEmail(texto, { origem: 'eml' });
+    if (!dados.de && !dados.dominio && !dados.urls.length && !(dados.rota || []).length) {
+        infoAmostra(`"${limparTexto(arquivo.name, 80)}" não tem cabeçalhos de e-mail reconhecíveis.`);
+        return;
+    }
+    aplicarDados(dados);
+    estado.amostra = null;
+    estado.arquivoLocal = limparTexto(arquivo.name, 120);
+    infoAmostra(`✅ ${estado.arquivoLocal} carregado do computador (${(arquivo.size / 1024).toFixed(1)} KB).`);
+    if ($('chk-auto-analisar').checked) await executarTudo();
+}
+
+function ligarArquivoLocal() {
+    const entrada = $('input-arquivo-eml');
+    const card = document.querySelector('.card-teste');
+    if (!entrada || !card) return;
+    $('btn-abrir-eml').addEventListener('click', () => entrada.click());
+    entrada.addEventListener('change', () => {
+        carregarArquivoEml(entrada.files[0]);
+        entrada.value = ''; // permite abrir o mesmo arquivo de novo
+    });
+
+    // Arrastar e soltar no quadro da base de teste
+    let profundidade = 0; // dragenter/dragleave disparam também nos elementos filhos
+    const temArquivo = (ev) => ev.dataTransfer && Array.from(ev.dataTransfer.types || []).includes('Files');
+    card.addEventListener('dragenter', (ev) => { if (!temArquivo(ev)) return; ev.preventDefault(); profundidade++; card.classList.add('arrastando'); });
+    card.addEventListener('dragover', (ev) => { if (!temArquivo(ev)) return; ev.preventDefault(); ev.dataTransfer.dropEffect = 'copy'; });
+    card.addEventListener('dragleave', () => { if (--profundidade <= 0) { profundidade = 0; card.classList.remove('arrastando'); } });
+    card.addEventListener('drop', (ev) => {
+        if (!temArquivo(ev)) return;
+        ev.preventDefault();
+        profundidade = 0;
+        card.classList.remove('arrastando');
+        carregarArquivoEml(ev.dataTransfer.files[0]);
+    });
+    // Soltar fora do quadro não deve abrir o arquivo como página.
+    ['dragover', 'drop'].forEach((t) => window.addEventListener(t, (ev) => { if (temArquivo(ev)) ev.preventDefault(); }));
+}
+
 const BOTOES_AMOSTRA = ['btn-carregar-amostra', 'btn-amostra-aleatoria', 'btn-amostra-anterior', 'btn-amostra-proxima'];
  
 async function carregarAmostra(nome) {
@@ -2137,6 +2200,7 @@ async function carregarAmostra(nome) {
         const dados = SOCParser.analisarEmail(texto, { origem: 'eml' });
         aplicarDados(dados);
         estado.amostra = nome;
+        estado.arquivoLocal = null;
         base.atual = base.indice.indexOf(nome);
         $('input-amostra').value = nome;
         infoAmostra(`✅ ${nome} carregada (${(texto.length / 1024).toFixed(1)} KB).`, nome);
@@ -2278,7 +2342,8 @@ function montarRelatorioImpressao() {
     raiz.append(el('div', { class: 'rel-cabecalho' }, [
         el('div', {}, [
             el('h1', { text: '🛡️ TCC B · Relatório de Análise de E-mail' }),
-            el('div', { class: 'rel-sub', text: estado.amostra ? `Amostra da base de teste: ${estado.amostra}` : 'E-mail capturado no webmail' })
+            el('div', { class: 'rel-sub', text: estado.amostra ? `Amostra da base de teste: ${estado.amostra}`
+                : estado.arquivoLocal ? `Arquivo local: ${estado.arquivoLocal}` : 'E-mail capturado no webmail' })
         ]),
         el('div', { class: 'rel-data' }, [
             el('div', { text: agora.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }) }),
@@ -2405,6 +2470,7 @@ function exportarJson() {
         timestamp: new Date().toISOString(),
         versao: '2.1',
         amostra_base_teste: estado.amostra,
+        arquivo_local: estado.arquivoLocal || null,
         email: estado.email,
         entradas: {
             urls: urlsDoCampo().join('\n'),
@@ -2462,6 +2528,7 @@ function limparTodos() {
     resetarResultados();
     estado.email = null;
     estado.amostra = null;
+    estado.arquivoLocal = null;
     $('card-resumo').style.display = 'none';
     ['card-links', 'card-rota'].forEach((id) => { if ($(id)) $(id).style.display = 'none'; });
     mostrarAjuda(true);
@@ -2533,6 +2600,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
  
     // Base de teste
+    ligarArquivoLocal();
     $('btn-conectar-base').addEventListener('click', conectarBase);
     $('btn-carregar-amostra').addEventListener('click', () => carregarAmostra(resolverNomeAmostra($('input-amostra').value)));
     $('input-amostra').addEventListener('keydown', (ev) => {

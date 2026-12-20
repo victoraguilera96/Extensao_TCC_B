@@ -574,6 +574,10 @@
         button.action-btn.btn-contorno:hover:not(:disabled) { background: rgba(6, 182, 212, 0.1); filter: none; }
         .btn-contorno .spinner { border-color: rgba(6, 182, 212, 0.3); border-top-color: var(--accent-cyan); }
 
+        /* Arrastar um .eml para o quadro da base de teste */
+        .card-teste { transition: border-color 0.2s, background-color 0.2s; }
+        .card-teste.arrastando { border-style: solid; border-width: 2px; background-color: rgba(6, 182, 212, 0.08); }
+
         /* Estado vazio dos módulos (no lugar de "Aguardando consulta...") */
         .estado-vazio {
             display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px;
@@ -951,12 +955,19 @@
         <p class="nota">
             Amostras reais de phishing (.eml) do repositório
             <a href="https://github.com/rf-peixoto/phishing_pot/tree/main/email" target="_blank" rel="noopener noreferrer">rf-peixoto/phishing_pot</a>.
+            Ou abra um .eml do seu computador (também dá para arrastar o arquivo para este quadro).
             O conteúdo é lido como texto: links e anexos nunca são abertos.
         </p>
-        <button id="btn-conectar-base" class="action-btn">
-            <div class="spinner" id="spin-base"></div>
-            <span class="btn-text">Conectar à base de teste</span>
-        </button>
+        <div class="linha">
+            <button id="btn-conectar-base" class="action-btn">
+                <div class="spinner" id="spin-base"></div>
+                <span class="btn-text">Conectar à base de teste</span>
+            </button>
+            <button id="btn-abrir-eml" class="action-btn btn-contorno" type="button" title="Também dá para arrastar o arquivo .eml para este quadro">
+                <span class="btn-text">📂 Abrir .eml</span>
+            </button>
+        </div>
+        <input id="input-arquivo-eml" type="file" accept=".eml,message/rfc822,.txt" hidden>
  
         <div id="controles-base" style="display: none;">
             <div class="linha">
@@ -973,11 +984,11 @@
                     <span class="btn-text">Amostra aleatória</span>
                 </button>
             </div>
-            <label class="check">
-                <input type="checkbox" id="chk-auto-analisar" checked>
-                Executar a análise completa ao carregar
-            </label>
         </div>
+        <label class="check">
+            <input type="checkbox" id="chk-auto-analisar" checked>
+            Executar a análise completa ao carregar
+        </label>
         <div id="info-amostra" class="nota" style="margin: 0;"></div>
     </div>
  
