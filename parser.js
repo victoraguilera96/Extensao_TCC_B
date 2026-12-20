@@ -302,6 +302,31 @@
     return /^https?:\/\//i.test(u) ? desembrulharUrl(u) : '';
   }
 
+  // Links que executam código ou abrem conteúdo local ao clicar. O navegador ignora
+  // espaços, tabulações e quebras dentro do esquema ("java\tscript:"), então o teste também.
+  const ESQUEMAS_PERIGOSOS = /^(javascript|vbscript|data|file):/i;
+  const MAX_PERIGOSOS = 5;
+
+  function normalizarPerigoso(bruto) {
+    if (!bruto) return '';
+    const u = decodificarEntidadesHtml(bruto).replace(/[\u0000-\u0020\u007f]+/g, '');
+    return ESQUEMAS_PERIGOSOS.test(u) ? u.slice(0, 500) : '';
+  }
+
+  function extrairLinksPerigosos(folhas) {
+    const vistos = new Set();
+    for (const f of folhas) {
+      if (f.anexo || f.tipo !== 'text/html' || !f.texto) continue;
+      const re = /\b(?:href|action|formaction)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
+      let m;
+      while ((m = re.exec(f.texto)) && vistos.size < MAX_PERIGOSOS) {
+        const u = normalizarPerigoso(grupoAttr(m, 1));
+        if (u) vistos.add(u);
+      }
+    }
+    return [...vistos];
+  }
+
   const grupoAttr = (m, i) => (m[i] !== undefined ? m[i] : (m[i + 1] !== undefined ? m[i + 1] : m[i + 2]));
 
   function extrairUrls(folhas, modoPagina) {
@@ -345,7 +370,8 @@
       while ((m = re.exec(f.texto))) {
         const h = m[1].match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
         if (!h) continue;
-        const u = normalizarHref(grupoAttr(h, 1));
+        const bruto = grupoAttr(h, 1);
+        const u = normalizarHref(bruto) || normalizarPerigoso(bruto);
         if (!alvo.has(u)) continue;
         const txt = decodificarEntidadesHtml(m[2].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim().slice(0, 120);
         if (!txt) continue;
@@ -378,22 +404,81 @@
     });
   }
 
+  // Extensões que, no fim do caminho de um link, indicam download de arquivo perigoso.
+  // (.html/.htm/.svg ficam de fora: no link são páginas comuns.)
+  const EXT_DOWNLOAD = new Set([
+    'exe', 'scr', 'msi', 'msix', 'appx', 'com', 'pif', 'js', 'jse', 'vbs', 'vbe', 'wsf', 'bat', 'cmd', 'ps1',
+    'jar', 'apk', 'zip', 'rar', '7z', 'gz', 'tgz', 'iso', 'img', 'vhd', 'vhdx', 'lnk', 'hta', 'dmg', 'pkg',
+    'docm', 'xlsm', 'pptm', 'one', 'chm', 'cab'
+  ]);
+
+  // Código ou marcação dentro da URL (já decodificada de %xx).
+  const RE_CODIGO = /<\s*(script|iframe|img|svg|object|embed)\b|javascript\s*:|vbscript\s*:|\bon(error|load|mouseover|focus|click)\s*=|\beval\s*\(|document\s*\.\s*(cookie|location|write)|window\s*\.\s*location|String\s*\.\s*fromCharCode|\batob\s*\(/i;
+
+  function decodificarRepetido(s) {
+    let t = s;
+    for (let i = 0; i < 3; i++) {
+      try { const d = decodeURIComponent(t); if (d === t) break; t = d; } catch (e) { break; }
+    }
+    return t;
+  }
+
+  // Parâmetro em base64 que decodifica para texto com link ou código (evita marcar tokens comuns).
+  function base64Suspeito(valor) {
+    if (valor.length < 40 || !/^[A-Za-z0-9+/_-]+={0,2}$/.test(valor)) return '';
+    try {
+      let b = valor.replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      const txt = atob(b);
+      const legiveis = (txt.match(/[\x20-\x7e]/g) || []).length;
+      if (legiveis / txt.length < 0.9) return '';
+      return /https?:\/\/|<\s*\w|javascript:|script|eval\(/i.test(txt) ? txt.slice(0, 60) : '';
+    } catch (e) { return ''; }
+  }
+
   function sinaisUrl(u) {
     const sinais = [];
+    const add = (codigo, texto, gravidade) => sinais.push({ codigo, texto, gravidade });
     try {
       const url = new URL(u);
       const h = url.hostname.toLowerCase();
       if (/^\d{1,3}(\.\d{1,3}){3}$/.test(h) || /^\[[0-9a-f:]+\]$/i.test(h) || /^0x[0-9a-f]+$/i.test(h)) {
-        sinais.push({ codigo: 'ip', texto: 'host é um endereço IP' });
+        add('ip', 'host é um endereço IP', 'media');
       }
-      if (h.split('.').some(p => p.startsWith('xn--'))) {
-        sinais.push({ codigo: 'punycode', texto: 'domínio com punycode (possível homógrafo)' });
+      if (h.split('.').some(p => p.startsWith('xn--'))) add('punycode', 'domínio com punycode (possível homógrafo)', 'alta');
+      if (ENCURTADORES.has(h)) add('encurtador', 'encurtador de URL (destino oculto)', 'media');
+      if (url.username || url.password) add('credenciais', 'credenciais embutidas na URL', 'alta');
+      if (h.split('.').length >= 5) add('subdominios', 'excesso de subdomínios', 'media');
+
+      // Código no link: no caminho, na consulta ou no fragmento, mesmo codificado (%3Cscript).
+      const resto = decodificarRepetido(url.pathname + url.search + url.hash);
+      const cod = resto.match(RE_CODIGO);
+      if (cod) add('codigo', `código embutido no link (${cod[0].replace(/\s+/g, '').slice(0, 24)})`, 'alta');
+      for (const [chave, valor] of url.searchParams) {
+        const dec = base64Suspeito(valor);
+        if (dec) { add('base64', `parâmetro "${chave.slice(0, 20)}" em base64 com link ou código`, 'alta'); break; }
       }
-      if (ENCURTADORES.has(h)) sinais.push({ codigo: 'encurtador', texto: 'encurtador de URL (destino oculto)' });
-      if (url.username || url.password) sinais.push({ codigo: 'credenciais', texto: 'credenciais embutidas na URL' });
-      if (h.split('.').length >= 5) sinais.push({ codigo: 'subdominios', texto: 'excesso de subdomínios' });
+
+      // Download direto: extensão perigosa no último trecho do caminho.
+      const ultimo = decodificarRepetido(url.pathname).split('/').pop() || '';
+      const ext = ultimo.includes('.') ? ultimo.split('.').pop().toLowerCase() : '';
+      if (EXT_DOWNLOAD.has(ext)) add('download', `download direto de arquivo .${ext}`, 'alta');
+
+      if (url.protocol === 'http:') add('http', 'sem HTTPS (conexão não criptografada)', 'media');
+      if (url.port && url.port !== '80' && url.port !== '443') add('porta', `porta incomum (:${url.port})`, 'media');
     } catch (e) { /* URL inválida */ }
     return sinais;
+  }
+
+  // Esquemas perigosos (javascript:, data:, vbscript:, file:) e o que fazem ao clicar.
+  function sinalEsquema(u) {
+    const esquema = (String(u).match(ESQUEMAS_PERIGOSOS) || [])[1];
+    if (!esquema) return null;
+    const oQueFaz = {
+      javascript: 'executa código ao clicar', vbscript: 'executa código ao clicar (Internet Explorer)',
+      data: 'abre uma página ou arquivo embutido no próprio link', file: 'abre arquivo do computador ou da rede'
+    }[esquema.toLowerCase()];
+    return { codigo: 'esquema', esquema: esquema.toLowerCase(), texto: `esquema ${esquema.toLowerCase()}: ${oQueFaz}`, gravidade: 'alta' };
   }
 
   function localizarInicio(raw) {
@@ -464,6 +549,7 @@
       });
 
     const urls = extrairUrls(msg.folhas, origem === 'pagina');
+    const linksPerigosos = extrairLinksPerigosos(msg.folhas);
 
     return {
       origem,
@@ -476,7 +562,8 @@
       ip,
       ipFonte,
       urls,
-      textosLinks: extrairTextosLinks(msg.folhas, urls),
+      linksPerigosos,
+      textosLinks: extrairTextosLinks(msg.folhas, urls.concat(linksPerigosos)),
       rota: extrairRota(h),
       spfHeader: spf,
       dkimStatusHeader: dkimEscolhido ? dkimEscolhido.res : '',
@@ -489,7 +576,7 @@
   }
 
   const API = {
-    MAX_URLS, analisarEmail, sinaisUrl, normalizarDominio, dominioValido, dominioOrganizacional,
+    MAX_URLS, analisarEmail, sinaisUrl, sinalEsquema, normalizarDominio, dominioValido, dominioOrganizacional,
     ipValido, ipPublico, desembrulharUrl
   };
   global.SOCParser = API;

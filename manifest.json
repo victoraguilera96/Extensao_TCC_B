@@ -32,6 +32,8 @@
   },
   "host_permissions": [
     "https://ipwho.is/*",
+    "https://api.abuseipdb.com/*",
+    "https://rdap.org/*",
     "https://crt.sh/*",
     "https://safebrowsing.googleapis.com/*",
     "https://generativelanguage.googleapis.com/*",

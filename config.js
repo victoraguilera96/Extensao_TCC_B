@@ -5,9 +5,11 @@
 const CONFIG = {
   SAFE_BROWSING_KEY: '',
   GEMINI_API_KEY: '',
+  ABUSEIPDB_KEY: '',
   GEMINI_MODELO: 'gemini-3.5-flash-lite',
 
   // Certificado: obtido do crt.sh (Certificate Transparency), sem chave.
+  // Idade do domínio: RDAP via rdap.org (sem chave).
 
   // Base de teste (somente leitura, via GitHub).
   PHISHING_POT: { dono: 'rf-peixoto', repo: 'phishing_pot', ramo: 'main', pasta: 'email' }

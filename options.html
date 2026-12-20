@@ -52,6 +52,8 @@
         .status.ok { color: var(--ok); } .status.erro { color: var(--erro); } .status.aviso { color: var(--aviso); }
         .resultado-teste { font-size: 12px; margin-top: 6px; min-height: 16px; }
         .resultado-teste.ok { color: var(--ok); } .resultado-teste.erro { color: var(--erro); }
+        .aviso-permissoes { border-color: var(--aviso); }
+        .aviso-permissoes[hidden] { display: none; }
         .aviso-local { border-left: 3px solid var(--aviso); padding: 8px 12px; background: rgba(245, 158, 11, 0.08); border-radius: 6px; font-size: 12px; color: var(--texto2); line-height: 1.5; }
     </style>
 </head>
@@ -59,6 +61,14 @@
 <main>
     <h1>🛡️ TCC B · Opções</h1>
     <p class="sub">Chaves de API e modelo de IA usados pela extensão.</p>
+
+    <!-- Firefox não concede as permissões de site na instalação: este aviso pede com um clique. -->
+    <section class="card aviso-permissoes" id="aviso-permissoes" hidden>
+        <h2>Permissões de acesso</h2>
+        <p class="ajuda" style="margin: 0 0 12px;">A extensão ainda não tem permissão para consultar alguns serviços
+            (<span id="origens-faltando"></span>). Sem ela, essas consultas falham com "NetworkError".</p>
+        <button type="button" id="btn-permissoes" class="principal">Conceder permissões</button>
+    </section>
 
     <section class="card">
         <h2>Google Safe Browsing</h2>
@@ -97,6 +107,21 @@
     </section>
 
     <section class="card">
+        <h2>AbuseIPDB</h2>
+        <div class="campo">
+            <label for="abuse-chave">Chave da API</label>
+            <div class="linha">
+                <input id="abuse-chave" type="password" autocomplete="off" spellcheck="false" placeholder="Chave da conta AbuseIPDB">
+                <button type="button" class="mostrar" data-alvo="abuse-chave" aria-label="Mostrar chave do AbuseIPDB">👁 Mostrar</button>
+                <button type="button" id="abuse-testar">Testar</button>
+            </div>
+            <div id="abuse-resultado" class="resultado-teste" aria-live="polite"></div>
+            <p class="ajuda">Reputação do IP de origem no card de geolocalização. Crie uma conta gratuita (1.000 consultas por dia) e gere a chave em
+                <a href="https://www.abuseipdb.com/account/api" target="_blank" rel="noopener noreferrer">abuseipdb.com/account/api</a>. Opcional: sem ela, o indicador fica desativado.</p>
+        </div>
+    </section>
+
+    <section class="card">
         <div class="acoes">
             <button type="button" id="btn-salvar" class="principal">Salvar</button>
             <button type="button" id="btn-remover" class="perigo">Remover chaves salvas</button>
@@ -106,7 +131,7 @@
 
     <p class="aviso-local">
         As chaves ficam guardadas só neste navegador (armazenamento local da extensão), fora do código-fonte.
-        Elas não são sincronizadas nem enviadas a ninguém além das próprias APIs do Google.
+        Elas não são sincronizadas nem enviadas a ninguém além das próprias APIs (Google e AbuseIPDB).
         Quem tiver acesso a este perfil do navegador ainda consegue lê-las.
     </p>
 </main>

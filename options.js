@@ -20,12 +20,40 @@ function resultado(id, texto, tipo) {
 }
 
 const limpar = (v) => String(v || '').trim();
+
+// -------------------------------------------------------------
+// Permissões de site (host_permissions). O Chrome concede na instalação;
+// o Firefox (Manifest V3) não: é preciso pedir ao usuário, num clique.
+// -------------------------------------------------------------
+const ORIGENS = (api.runtime.getManifest().host_permissions || []);
+
+async function verificarPermissoes() {
+    if (!api.permissions) return true;
+    try {
+        const faltando = [];
+        for (const o of ORIGENS) if (!(await api.permissions.contains({ origins: [o] }))) faltando.push(o);
+        $('aviso-permissoes').hidden = !faltando.length;
+        $('origens-faltando').textContent = faltando.map((o) => o.replace(/^https:\/\/|\/\*$/g, '')).join(', ');
+        return !faltando.length;
+    } catch (e) { return true; }
+}
+
+// Precisa ser chamada direto no clique (o navegador só mostra o pedido após um gesto do usuário).
+function pedirPermissoes() {
+    if (!api.permissions) return Promise.resolve(true);
+    try {
+        return Promise.resolve(api.permissions.request({ origins: ORIGENS }))
+            .catch(() => false)
+            .then((ok) => { verificarPermissoes(); return ok; });
+    } catch (e) { return Promise.resolve(false); }
+}
 const modeloValido = (m) => /^[a-z0-9][a-z0-9.\-]{1,80}$/i.test(m);
 
 function lerCampos() {
     return {
         safeBrowsingKey: limpar($('sb-chave').value),
         geminiKey: limpar($('gemini-chave').value),
+        abuseipdbKey: limpar($('abuse-chave').value),
         geminiModelo: limpar($('gemini-modelo').value).replace(/^models\//, '')
     };
 }
@@ -36,6 +64,7 @@ async function carregar() {
         const c = r[CHAVE_CONFIG] || {};
         $('sb-chave').value = c.safeBrowsingKey || '';
         $('gemini-chave').value = c.geminiKey || '';
+        $('abuse-chave').value = c.abuseipdbKey || '';
         $('gemini-modelo').value = c.geminiModelo || MODELO_PADRAO;
         if (!c.safeBrowsingKey || !c.geminiKey) {
             status('Preencha as chaves que faltam e clique em Salvar. Sem chave, o módulo correspondente fica sem consulta.', 'aviso');
@@ -46,6 +75,7 @@ async function carregar() {
 }
 
 async function salvar() {
+    pedirPermissoes(); // no clique de Salvar, antes de qualquer await
     const c = lerCampos();
     if (!c.geminiModelo) c.geminiModelo = MODELO_PADRAO;
     if (!modeloValido(c.geminiModelo)) {
@@ -70,9 +100,11 @@ async function remover() {
         await api.storage.local.remove(CHAVE_CONFIG);
         $('sb-chave').value = '';
         $('gemini-chave').value = '';
+        $('abuse-chave').value = '';
         $('gemini-modelo').value = MODELO_PADRAO;
         resultado('sb-resultado', '');
         resultado('gemini-resultado', '');
+        resultado('abuse-resultado', '');
         status('Chaves removidas.', 'ok');
     } catch (e) {
         status('Falha ao remover: ' + e.message, 'erro');
@@ -121,6 +153,28 @@ async function testarSafeBrowsing() {
     btn.disabled = false;
 }
 
+async function testarAbuseIpdb() {
+    const chave = limpar($('abuse-chave').value);
+    if (!chave) { resultado('abuse-resultado', 'Informe a chave antes de testar.', 'erro'); return; }
+    // Pede a permissão de acesso ao AbuseIPDB antes do primeiro await (ainda dentro do clique).
+    if (!(await pedirPermissoes())) {
+        resultado('abuse-resultado', '❌ Sem permissão para acessar api.abuseipdb.com. Clique em "Conceder permissões" no topo da página.', 'erro');
+        return;
+    }
+    const btn = $('abuse-testar');
+    btn.disabled = true;
+    resultado('abuse-resultado', 'Testando...');
+    // Consulta um IP público conhecido (gasta 1 das consultas diárias).
+    const r = await requisitar('https://api.abuseipdb.com/api/v2/check?ipAddress=1.1.1.1&maxAgeInDays=30', {
+        headers: { Key: chave, Accept: 'application/json' }
+    });
+    const msg = r.corpo && r.corpo.errors && r.corpo.errors[0] && r.corpo.errors[0].detail;
+    if (r.status === 0 && /NetworkError|Failed to fetch/i.test(r.erro || '')) r.erro += '; verifique as permissões da extensão e se algum bloqueador de anúncios está barrando o site';
+    resultado('abuse-resultado', r.ok ? '✅ Chave aceita pelo AbuseIPDB.'
+        : '❌ ' + (r.status === 0 ? `sem resposta (${r.erro || 'falha de rede'})` : `HTTP ${r.status}${msg ? ': ' + msg : ''}`), r.ok ? 'ok' : 'erro');
+    btn.disabled = false;
+}
+
 async function testarGemini() {
     const chave = limpar($('gemini-chave').value);
     const modelo = limpar($('gemini-modelo').value).replace(/^models\//, '');
@@ -157,10 +211,13 @@ async function testarGemini() {
 
 document.addEventListener('DOMContentLoaded', () => {
     carregar();
+    verificarPermissoes();
+    $('btn-permissoes').addEventListener('click', () => { pedirPermissoes(); });
     $('btn-salvar').addEventListener('click', salvar);
     $('btn-remover').addEventListener('click', remover);
     $('sb-testar').addEventListener('click', testarSafeBrowsing);
     $('gemini-testar').addEventListener('click', testarGemini);
+    $('abuse-testar').addEventListener('click', testarAbuseIpdb);
     document.querySelectorAll('button.mostrar').forEach((b) => {
         b.addEventListener('click', () => {
             const campo = $(b.dataset.alvo);
