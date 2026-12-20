@@ -1,0 +1,65 @@
+% ======================================================================
+% Tabela da ablação — cores iguais às do relatório HTML
+% No preâmbulo do artigo (uma vez só):
+%   \usepackage[table]{xcolor}   % se o template já carrega xcolor: \PassOptionsToPackage{table}{xcolor} antes do \documentclass
+%   \usepackage{booktabs}
+%   \usepackage{graphicx}
+% ======================================================================
+\providecolor{refazul}{HTML}{E6EEFC}
+\providecolor{negativo}{HTML}{C2412D}
+\providecolor{barra}{HTML}{2F6FDE}
+\providecolor{subitem}{HTML}{5B6475}
+\ifdefined\unidadebarraL\else\newlength{\unidadebarraL}\fi\setlength{\unidadebarraL}{0.011cm}
+\providecommand{\barra}[1]{\textcolor{barra}{\rule[0.15ex]{#1\unidadebarraL}{0.9ex}}\hspace{4pt}}
+\providecommand{\difneg}[1]{\textcolor{negativo}{\textbf{$-$#1}}}
+\providecommand{\tabsub}[1]{\hspace{1em}\textcolor{subitem}{\textit{#1}}}
+
+\begin{table}[htb]
+\centering
+\caption{Ablação do \textit{score}: taxa de detecção ao remover cada módulo ou indicador (818 e-mails de \textit{phishing}, detectado = \textit{score} $\geq$ 30).}
+\label{tab:ablacao}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Configuração} &
+\textbf{\begin{tabular}[b]{@{}r@{}}Taxa de\\detecção (\%)\end{tabular}} &
+\textbf{\begin{tabular}[b]{@{}r@{}}Diferença\\(p.p.)\end{tabular}} &
+\textbf{\begin{tabular}[b]{@{}r@{}}\textit{Score}\\médio\end{tabular}} &
+\textbf{\begin{tabular}[b]{@{}r@{}}Dif.\\média\end{tabular}} &
+\textbf{\begin{tabular}[b]{@{}r@{}}Deixaram de\\ser detectados\end{tabular}} &
+\textbf{\begin{tabular}[b]{@{}r@{}}Mudaram\\de classe\end{tabular}} \\
+\midrule
+\rowcolor{refazul}
+\textbf{Referência (todos os indicadores)} & \barra{65.8}\textbf{65,8} & -- & \textbf{35,9} & -- & -- & -- \\
+\midrule
+Sem URLs & \barra{62.0}62,0 & \difneg{3,8} & 36,3 & +0,37 & 97 & 182 \\
+\tabsub{sem certificados} & \barra{45.5}45,5 & \difneg{20,3} & 24,0 & $-$11,98 & 166 & 187 \\
+\tabsub{sem encurtadores} & \barra{61.7}61,7 & \difneg{4,0} & 33,8 & $-$2,18 & 33 & 52 \\
+\midrule
+Sem \textit{Google Safe Browsing} & \barra{65.6}65,6 & \difneg{0,1} & 41,6 & +5,71 & 1 & 7 \\
+\midrule
+Sem SPF & \barra{55.9}55,9 & \difneg{9,9} & 33,3 & $-$2,63 & 81 & 86 \\
+\tabsub{sem SoftFail} & \barra{64.4}64,4 & \difneg{1,3} & 35,5 & $-$0,47 & 11 & 11 \\
+\tabsub{sem Fail/HardFail} & \barra{61.1}61,1 & \difneg{4,6} & 33,2 & $-$2,76 & 38 & 38 \\
+\tabsub{sem Neutral} & \barra{65.6}65,6 & \difneg{0,1} & 35,9 & 0,00 & 1 & 1 \\
+\tabsub{sem none/erro/ausente} & \barra{61.9}61,9 & \difneg{3,9} & 32,6 & $-$3,33 & 32 & 53 \\
+\midrule
+Sem DKIM & \barra{49.5}49,5 & \difneg{16,3} & 33,3 & $-$2,68 & 133 & 136 \\
+\tabsub{sem none/ausente} & \barra{54.4}54,4 & \difneg{11,4} & 30,6 & $-$5,33 & 93 & 114 \\
+\tabsub{sem Fail} & \barra{60.9}60,9 & \difneg{4,9} & 34,6 & $-$1,33 & 40 & 40 \\
+\midrule
+Sem DMARC & \barra{52.7}52,7 & \difneg{13,1} & 31,4 & $-$4,52 & 107 & 109 \\
+\tabsub{sem none (p=none)} & \barra{53.3}53,3 & \difneg{12,5} & 28,1 & $-$7,88 & 102 & 122 \\
+\tabsub{sem quarantine (p=quarantine)} & \barra{65.6}65,6 & \difneg{0,1} & 35,8 & $-$0,09 & 1 & 1 \\
+\tabsub{sem reject (p=reject)} & \barra{65.8}65,8 & 0,0 & 35,9 & 0,00 & 0 & 0 \\
+\tabsub{sem política ausente} & \barra{65.2}65,2 & \difneg{0,6} & 35,7 & $-$0,26 & 5 & 6 \\
+\midrule
+Sem Anexos & \barra{65.3}65,3 & \difneg{0,5} & 39,7 & +3,74 & 4 & 8 \\
+\tabsub{sem .pdf} & \barra{65.3}65,3 & \difneg{0,5} & 35,7 & $-$0,21 & 4 & 4 \\
+\tabsub{sem html} & \barra{65.8}65,8 & 0,0 & 35,9 & 0,00 & 0 & 0 \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+{\footnotesize\raggedright Diferença em pontos percentuais em relação à referência; \textcolor{negativo}{\textbf{negativo}} = sem o módulo, menos e-mails são detectados (o módulo contribui). Linhas recuadas removem só um indicador do módulo. Modo: peso do módulo removido redistribuído entre os demais. Regra: em cada indicador da Tabela 1, falhou ou inconclusivo = o módulo recebe a pontuação máxima; passou = 0. Exceção: em URLs a pontuação é dividida (certificado 20 + encurtador 20 = 40). Inconclusivo: SPF neutral/none/temperror/ausente; DKIM none/ausente; DMARC none/permerror/temperror/ausente; certificado sem registro, com erro na consulta ou host IP.\par}
+\end{table}

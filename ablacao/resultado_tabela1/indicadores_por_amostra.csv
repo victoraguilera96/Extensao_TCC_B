@@ -1,0 +1,819 @@
+﻿Amostra;Domínio (From);URLs;Certificado;Certificado (situação);Encurtador;Encurtador (situação);Google Safe Browsing;Google Safe Browsing (situação);SPF;SPF (situação);DKIM;DKIM (situação);DMARC;DMARC (situação);DMARC (política);Anexo .pdf;Anexo .pdf (situação);Anexo html;Anexo html (situação);Extensões dos anexos;URLs (pts);Google Safe Browsing (pts);SPF (pts);DKIM (pts);DMARC (pts);Anexos (pts);Score;Classe
+sample-2.eml;;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-19.eml;cloudmatrixtech222.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-40.eml;azsgameterion04.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-55.eml;cloudmatrixtech.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-70.eml;postfiji.com.fj;0;sem URL;passou;sem URL;passou;sem URL;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-85.eml;organisation44.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-106.eml;bnvgameroud04.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-121.eml;bcvgameronis11.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-136.eml;;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-151.eml;����������������������������������������������������������������������������-���;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-166.eml;organisation677.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-181.eml;kommunal.se;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-196.eml;iopflashfortunepro01.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-211.eml;mail-0fq-nv3.scopeleadhub.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-226.eml;costco.com;3;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-241.eml;utiliseztyuw86.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-256.eml;utiliseztyuw86.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-271.eml;fghgameronis01.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-286.eml;fretervision.com.br;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-301.eml;azergridironpicksin01.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-316.eml;rtzgameroasin04.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-331.eml;organisation677.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-346.eml;hfhfencecontractorseo.onmicrosoft.com;4;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-361.eml;mail.drivethroughlottery.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-376.eml;ghjfrozenkings25.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-391.eml;snu.ac.kr;4;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-406.eml;eurowolk.rs;5;vencido;falhou;não;passou;não listada;passou;pass;passou;timeout;inconclusivo;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-421.eml;ghjkgridironpicksin01.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-436.eml;central.mercfresh.com;1;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-451.eml;tyuihoopreal03.onmicrosoft.com;4;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-466.eml;vcbnhockeyplaying02.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-481.eml;newsletter.otto.de;4;válido;passou;sim (t.co);falhou;não listada;passou;softfail;falhou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-496.eml;jzq6n2gje51iqxqdla5g9d9efupr;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-511.eml;bnvgameroud04.onmicrosoft.com;4;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-526.eml;aqwsicechamps2503.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-541.eml;aqwsicechamps2504.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-556.eml;rfghhockeyfair.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-571.eml;xcvgasionfas01.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-586.eml;qsdfhoopleaguee04.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-601.eml;vbngamerousin01.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-616.eml;7tkgmyt0rqe5jdtjgv69r06w5b74;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-631.eml;qnlw34va99yfqv9z5331dke4ydkq;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-646.eml;j4g7qs812xzb575ne7y25se1gfc2;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-661.eml;sasinm.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-676.eml;bnvgameroud04.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-691.eml;sistemadeinfracao592621;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-706.eml;infowebtech77.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-721.eml;infosuptesh01.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-736.eml;;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-751.eml;aqwsicechamps2503.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-766.eml;qsdfgridironpicksin02.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-781.eml;newsletter.otto.de;4;válido;passou;sim (t.co);falhou;não listada;passou;softfail;falhou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-796.eml;hjnghattrickleaguepl03.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-811.eml;;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-826.eml;;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-841.eml;qsdfgridironpicksin02.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-856.eml;;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-871.eml;qsdfgridironpicksin.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-886.eml;;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-901.eml;;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-916.eml;;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-931.eml;xscxhockeyfair03.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-946.eml;wxcvhoopleaguee02.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-961.eml;yuiohockeyplaying01.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-976.eml;pedagiodigital551152;2;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-991.eml;newsletter.otto.de;5;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-1060.eml;gdgthoopleague2504.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1075.eml;ldidbxqmnlwggfd.com;4;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1090.eml;cannabisvoter.site;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-1105.eml;beam.solar;1;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-1120.eml;iklgasionfas03.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-1135.eml;txn6djaktk9vs1tfb97tzaz3z5u1;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1150.eml;obsjxtfbog6kr4drzirrla0ybewz.com;3;válido;passou;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1165.eml;5uf5yjy5aj566r3uymniaq9460vz.com;4;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1180.eml;mujabyc3vdwev7yg1zzkoyupras1.com;3;vencido;falhou;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1195.eml;americalearns.net;1;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-1210.eml;aqwsicechamps2503.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-1225.eml;proteschip.com;4;válido;passou;sim (rb.gy);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1240.eml;thoughtindustries.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-1255.eml;vbnchoopleaguee.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-1270.eml;newsletter.otto.de;5;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-1285.eml;blissfulambience.com;5;vencido;falhou;sim (shorturl.at);falhou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;40;0;0;0;0;0;40;médio
+sample-1300.eml;blissfulambience.com;5;vencido;falhou;sim (shorturl.at);falhou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;40;0;0;0;0;0;40;médio
+sample-1315.eml;3xwsqz8e4a3uv7992xf7dqi14bvd;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1330.eml;organprotech88.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1345.eml;plikhockeyplaying04.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1360.eml;plikhockeyplaying04.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1375.eml;gdgthoopleague2504.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1390.eml;pedagiodigital494942;2;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1405.eml;sxnck10a1uddabywctv5mrsopkgg;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1420.eml;infogotech555.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1435.eml;infosuptesh01.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1450.eml;myxnjfostgokrli.com;5;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1465.eml;mail.befunhub.biz;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-1480.eml;vcxbhockeyfair02.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-1495.eml;vxbthin.com;4;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1510.eml;cvaqglkz0w9ofghdsnojg857tn82;4;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1525.eml;newsletter.otto.de;4;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-1540.eml;weyzoep.com;5;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1555.eml;vlmynvnzvaunwqg.com;4;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1570.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;none;inconclusivo;pass;passou;fail;falhou;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-1585.eml;desenrolabrasil431067438;2;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1600.eml;ayc.wwie.it;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-1615.eml;pegadiodebitos566727;2;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1630.eml;zbykiobcglubmmc.com;5;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1645.eml;infoprotesh44.onmicrosoft.com;4;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1660.eml;ghjkgridironpicksin01.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-1675.eml;qsdfgridironpicksin.onmicrosoft.com;5;erro na consulta;inconclusivo;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-1690.eml;tyuihoopreal03.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-1705.eml;receitafederalbrasil801547;1;vencido;falhou;não;passou;não listada;passou;temperror;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1720.eml;vigitech002.onmicrosoft.com;4;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1735.eml;qsdfgridironpicksin02.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-1750.eml;jxbziyw.com;5;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1765.eml;qsdfhoopreal03.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-1780.eml;mercadopago.com.br;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;fail;falhou;reject;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1795.eml;azergridironpicksin04.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-1810.eml;aqwsicechamps2503.onmicrosoft.com;5;válido;passou;não;passou;listada (SOCIAL_ENGINEERING);falhou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;14;12;0;12;0;38;médio
+sample-1825.eml;j-wca.or.jp;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;12;0;0;12;baixo
+sample-1840.eml;audit5s.com;5;sem certificado;inconclusivo;não;passou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-1855.eml;jkuyhoopleague25.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-1870.eml;tyuihoopreal02.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-1885.eml;tyuihoopreal03.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-1900.eml;dh41yucefg6lb11w0omt3o18urz4;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1915.eml;ujkihoopreal.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-1930.eml;be71klz3u7bxiho6lul958xtqkxh;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1945.eml;9le6bpq4s8nmtpi7srpyfyszdo5v;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-1960.eml;ouijdsn.com;5;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1975.eml;maorbilcbftqvd;5;válido;passou;não;passou;não listada;passou;neutral;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-1990.eml;gmail.com;2;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-2005.eml;xcvgasionfas03.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-2020.eml;oyzsd28r70fa1k0xl1cfl8hjh7zy;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-2035.eml;mail.befunhub.biz;4;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-2050.eml;yuigolyron.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-2065.eml;jkuyhoopleague2503.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-2080.eml;bernofarm.com;1;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;quarantine;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-2095.eml;mail.befunhub.biz;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-2110.eml;zyiawng.com;5;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-2125.eml;newsletter.otto.de;4;válido;passou;sim (t.co);falhou;não listada;passou;softfail;falhou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-2140.eml;xrazhoopleague2504.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-2155.eml;oiugameronis333.onmicrosoft.com;4;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-2170.eml;xcvgamigosoyn.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-2185.eml;;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-2200.eml;xscxhockeyfair04.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-2215.eml;vbnchoopleaguee.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-2230.eml;mail.empowertags.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-2245.eml;infogotech888.onmicrosoft.com;4;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-2260.eml;infogotech888.onmicrosoft.com;4;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-2275.eml;organprotech77.onmicrosoft.com;4;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-2290.eml;cloudmatrixtech333.onmicrosoft.com;4;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-2305.eml;ericchangdesign.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-2320.eml;tyuihoopreal03.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-2335.eml;plikhockeyplaying04.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-2350.eml;cvdgicechamps25.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-2365.eml;xcvgasionfas04.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-2380.eml;����������������-client-77995531.��������;5;válido;passou;não;passou;não listada;passou;softfail;falhou;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-2395.eml;3dl1nws9gz3njjz6rtj1xl798a9e;2;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-2410.eml;ujkihoopreal03.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-2425.eml;;4;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-2440.eml;flagcheck.com.br;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;fail;falhou;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-2455.eml;azergridironpicksin01.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-2470.eml;beliterary.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-2485.eml;guyotsowydabvs;3;sem certificado;inconclusivo;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-2500.eml;metdomls.com;3;sem certificado;inconclusivo;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-2515.eml;xscxhockeyfair04.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-2530.eml;;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-2545.eml;;3;erro na consulta;inconclusivo;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-2560.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-2575.eml;gmail.com;1;erro na consulta;inconclusivo;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-2590.eml;beteltecnologia.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-2605.eml;jixjlvnv.zendesk.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-2620.eml;gmail.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;fail;falhou;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-2635.eml;;5;válido;passou;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-2650.eml;;4;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-2665.eml;cpms.iceapple.tech;4;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-2680.eml;kandypens.com;2;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-2695.eml;ucv.edu.pe;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-2710.eml;;4;host é IP;inconclusivo;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-2725.eml;fgdjdyh.onmicrosoft.com;3;host é IP;inconclusivo;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-2740.eml;;3;vencido;falhou;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-2755.eml;mtn.com;2;válido;passou;sim (rb.gy);falhou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-2770.eml;proyectomarista.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-2785.eml;;1;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-2800.eml;web.de;4;válido;passou;sim (t.ly);falhou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-2815.eml;techtolife.com.br;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-2830.eml;mymts.net;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-2845.eml;web.de;4;válido;passou;sim (t.ly);falhou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-2860.eml;;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-2875.eml;appr8.serenitepure.fr;3;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-2890.eml;riadalandalous.com;3;erro na consulta;inconclusivo;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-2905.eml;vivo.com;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;fail;falhou;quarantine;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-2920.eml;;4;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-2935.eml;icomfloripa.org.br;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-2950.eml;;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-2965.eml;odakitap.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;.jpg .png;0;0;0;12;0;0;12;baixo
+sample-2980.eml;;5;host é IP;inconclusivo;não;passou;não listada;passou;permerror;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-2995.eml;;5;válido;passou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3010.eml;social.helwan.edu.eg;1;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-3025.eml;ubuntu-s-1vcpu-512mb-10gb-nyc1-01;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3040.eml;;5;válido;passou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3055.eml;recompensas;1;vencido;falhou;sim (tinyurl.com);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;40;0;12;12;12;0;76;alto
+sample-3070.eml;;4;válido;passou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3085.eml;gmail.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-3100.eml;;4;válido;passou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3115.eml;;4;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-3130.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;sim;falhou;não;passou;.pdf;0;0;0;0;0;10;10;baixo
+sample-3145.eml;;4;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-3160.eml;ibo-osteopatia.com.br;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-3175.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;sim;falhou;não;passou;.pdf;0;0;0;0;0;10;10;baixo
+sample-3190.eml;livelo.com.br;2;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3205.eml;;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;sim;falhou;não;passou;.pdf;0;0;0;0;0;10;10;baixo
+sample-3220.eml;;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3235.eml;;5;válido;passou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-3250.eml;social.helwan.edu.eg;2;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-3265.eml;trevex.io;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-3280.eml;seculoxximinas.com.br;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-3295.eml;;5;vencido;falhou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;.jpg .png;40;0;12;12;12;0;76;alto
+sample-3310.eml;;3;válido;passou;sim (t.co);falhou;não listada;passou;none;inconclusivo;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3325.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;softfail;falhou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-3340.eml;;4;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3355.eml;servicodecampanhas.com.br;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;quarantine;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-3370.eml;;3;vencido;falhou;não;passou;não listada;passou;permerror;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3385.eml;digitalmashreq.mg.tdi.tc;5;válido;passou;não;passou;não listada;passou;none;inconclusivo;fail;falhou;fail;falhou;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-3400.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;sim;falhou;não;passou;.pdf;0;0;0;0;0;10;10;baixo
+sample-3415.eml;;5;vencido;falhou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;.jpg .png;40;0;12;12;12;0;76;alto
+sample-3430.eml;;5;vencido;falhou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;fail;falhou;none;não;passou;não;passou;.jpg .png;40;0;12;12;12;0;76;alto
+sample-3445.eml;epsi-usa.net;2;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-3460.eml;;4;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3475.eml;iscpvvuw.fr;2;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-3490.eml;social.helwan.edu.eg;2;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-3505.eml;e.cotar-saude.com;2;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-3520.eml;mail.southbeachre.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-3535.eml;;5;vencido;falhou;não;passou;não listada;passou;neutral;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3550.eml;vecer.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-3565.eml;comunicado.com;1;vencido;falhou;não;passou;não listada;passou;temperror;inconclusivo;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3580.eml;;4;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-3595.eml;;5;vencido;falhou;não;passou;não listada;passou;neutral;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3610.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;sim;falhou;não;passou;.pdf;0;0;0;0;0;10;10;baixo
+sample-3625.eml;;3;válido;passou;sim (t.co);falhou;não listada;passou;none;inconclusivo;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3640.eml;;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3655.eml;;3;válido;passou;sim (t.co);falhou;não listada;passou;none;inconclusivo;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3670.eml;investing.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;fail;falhou;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-3685.eml;;4;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3700.eml;livelo.com.br;2;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3715.eml;zohosalesiq.com;2;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-3730.eml;;5;vencido;falhou;sim (t.co, tinyurl.com);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;.jpg .png;40;0;12;12;12;0;76;alto
+sample-3745.eml;;4;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3760.eml;articleboxes.com;1;válido;passou;não;passou;não listada;passou;softfail;falhou;pass;passou;none;inconclusivo;none;sim;falhou;não;passou;.6909013941;0;0;12;0;12;10;34;médio
+sample-3775.eml;;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-3790.eml;skyfon-varna.eu-new;1;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-3805.eml;bling.com.br;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;none;sim;falhou;não;passou;.pdf;20;0;0;12;0;10;42;médio
+sample-3820.eml;zohosalesiq.com;2;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-3835.eml;;5;vencido;falhou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;.jpg .png;40;0;12;12;12;0;76;alto
+sample-3850.eml;;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3865.eml;;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3880.eml;;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3895.eml;ccasite.org;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-3910.eml;;5;válido;passou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-3925.eml;tpg.com.au;3;válido;passou;sim (rb.gy);falhou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-3940.eml;lorcnfed14.ddns.net;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3955.eml;electra.com;2;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-3970.eml;;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-3985.eml;;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4000.eml;;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4015.eml;gmail.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-4030.eml;nossoteto.ind.br;1;válido;passou;sim (lnkd.in);falhou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-4045.eml;;5;válido;passou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-4060.eml;;5;vencido;falhou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;.jpg .png;40;0;12;12;12;0;76;alto
+sample-4075.eml;bradesco.com.br;2;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4090.eml;;5;vencido;falhou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;.jpg .png;40;0;12;12;12;0;76;alto
+sample-4105.eml;;5;vencido;falhou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;.jpg .png;40;0;12;12;12;0;76;alto
+sample-4120.eml;;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4135.eml;;5;vencido;falhou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;.jpg .png;40;0;12;12;12;0;76;alto
+sample-4150.eml;;5;vencido;falhou;sim (tinyurl.com);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;.jpg .png;40;0;12;12;12;0;76;alto
+sample-4165.eml;;5;válido;passou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-4180.eml;dreamhost.com;4;válido;passou;não;passou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;none;não;passou;não;passou;—;0;0;0;12;0;0;12;baixo
+sample-4195.eml;;5;vencido;falhou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;.jpg .png;40;0;12;12;12;0;76;alto
+sample-4210.eml;;5;vencido;falhou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;.jpg .png;40;0;12;12;12;0;76;alto
+sample-4225.eml;;5;vencido;falhou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;.jpg .png;40;0;12;12;12;0;76;alto
+sample-4240.eml;;4;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4255.eml;;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4270.eml;;5;válido;passou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-4285.eml;;4;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4300.eml;kreativeexhaust.com.au;2;válido;passou;não;passou;não listada;passou;none;inconclusivo;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-4315.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;sim;falhou;não;passou;.pdf;0;0;0;0;0;10;10;baixo
+sample-4330.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-4345.eml;coinbase-cola.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-4360.eml;;5;válido;passou;não;passou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;none;não;passou;não;passou;—;0;0;0;12;0;0;12;baixo
+sample-4375.eml;sonia.hlima.store;2;host é IP;inconclusivo;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-4390.eml;bradesco.com.br;1;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4405.eml;lucy.westbaymusic.org;2;host é IP;inconclusivo;não;passou;não listada;passou;none;inconclusivo;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-4420.eml;secaccinfoacesseesp.com;4;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4435.eml;;5;erro na consulta;inconclusivo;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4450.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-4465.eml;bity.com.br;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-4480.eml;cotaragora.com;2;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-4495.eml;schule.9amla.shop;3;host é IP;inconclusivo;não;passou;não listada;passou;none;inconclusivo;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4510.eml;bradesco.com.br;1;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4525.eml;9980080836134.onmicrosoft.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-4540.eml;barry.rubiyo.xyz;3;host é IP;inconclusivo;não;passou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-4555.eml;iesordono.universityottawa.academy;4;host é IP;inconclusivo;sim (t.co);falhou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;40;0;0;12;0;0;52;médio
+sample-4570.eml;alison.rubiyo.xyz;4;host é IP;inconclusivo;não;passou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-4585.eml;campaign.eventbrite.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-4600.eml;londona.mtci-wa.com;4;host é IP;inconclusivo;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;40;0;0;12;0;0;52;médio
+sample-4615.eml;mailer-9985.metamask.com;3;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4630.eml;anaadmin7.nara-edu-csne.org;4;host é IP;inconclusivo;não;passou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-4645.eml;luffy.talaba.click;5;host é IP;inconclusivo;não;passou;não listada;passou;none;inconclusivo;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-4660.eml;terra-globo.eu;0;sem URL;passou;sem URL;passou;sem URL;passou;none;inconclusivo;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-4675.eml;bb.com.br;2;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;fail;falhou;quarantine;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4690.eml;msms.tlataax.shop;3;host é IP;inconclusivo;não;passou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-4705.eml;msms.tlataax.shop;4;host é IP;inconclusivo;não;passou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-4720.eml;;5;vencido;falhou;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;fail;falhou;quarantine;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4735.eml;;4;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4750.eml;;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4765.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;softfail;falhou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-4780.eml;sec-ledger.pt;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-4795.eml;ufide.ac.cr;1;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-4810.eml;;4;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4825.eml;oflkwb.hbabouch47.com;5;vencido;falhou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;40;0;12;12;12;0;76;alto
+sample-4840.eml;gywcud.centobox27.com;5;vencido;falhou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;40;0;12;12;12;0;76;alto
+sample-4855.eml;petkasem.ac.th;3;erro na consulta;inconclusivo;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-4870.eml;ethiostarlocalization.com;4;vencido;falhou;não;passou;não listada;passou;softfail;falhou;fail;falhou;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4885.eml;loire-pays-giennois.fr;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-4900.eml;;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-4915.eml;outlook.com;1;sem certificado;inconclusivo;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4930.eml;;4;sem certificado;inconclusivo;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;fail;falhou;reject;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4945.eml;;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-4960.eml;freebitco.in;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-4975.eml;;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-4990.eml;outlook.com;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5005.eml;;5;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-5020.eml;freebitco.in;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-5035.eml;freeprintsapp.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-5050.eml;;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5065.eml;y.t.r.e.s.q.s.c.21.ritqq.ru.com;5;host é IP;inconclusivo;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;40;0;0;12;12;0;64;médio
+sample-5080.eml;rfspecas.com.br;5;vencido;falhou;não;passou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-5095.eml;;5;válido;passou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-5110.eml;outlook.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;sim;falhou;não;passou;.pdf;20;0;0;0;0;10;30;médio
+sample-5125.eml;b2b2c.biz;2;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-5140.eml;;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5155.eml;a.d.b.u.d.b.n.h.y.z.h.m.1.binps.shop;5;host é IP;inconclusivo;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;40;0;0;12;0;0;52;médio
+sample-5170.eml;freebitco.in;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-5185.eml;atendimento5400resgate__livelo.com.br;1;sem certificado;inconclusivo;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5200.eml;;5;válido;passou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-5215.eml;support.nona.sa.com;4;host é IP;inconclusivo;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;40;0;0;12;0;0;52;médio
+sample-5230.eml;gmail.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-5245.eml;;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-5260.eml;correios;1;erro na consulta;inconclusivo;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5275.eml;;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-5290.eml;r.a.g.n.a.r.r.e.r.x.a.f.h.j.u.k60.sasuki.shop;3;válido;passou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5305.eml;a.n.a.m.e.d72.firdawsaela.shop;3;válido;passou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5320.eml;xvcbnhjhgngbfd1.marocnational.live;4;host é IP;inconclusivo;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-5335.eml;a.b.c.d.j.k.l.n.o.b.ssmile.shop;4;host é IP;inconclusivo;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;40;0;0;12;0;0;52;médio
+sample-5350.eml;asdhbsvjldmopsfj54.zindagitech.live;4;host é IP;inconclusivo;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;40;0;0;12;0;0;52;médio
+sample-5365.eml;tma31.0m41m4.best;4;host é IP;inconclusivo;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;40;0;0;12;12;0;64;médio
+sample-5380.eml;lkjfqb.hbabouch34.com;5;vencido;falhou;sim (t.co);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;40;0;12;12;12;0;76;alto
+sample-5395.eml;asdhbsvjldmopsfjij76.hantaro.live;2;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-5410.eml;a.b.c.d.e.f.g.h.50.hmar.sa.com;2;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-5425.eml;;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5440.eml;barkhanlobule.de;3;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-5455.eml;;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5470.eml;correios;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5485.eml;postmaster.google.com;3;vencido;falhou;não;passou;não listada;passou;ausente;inconclusivo;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5500.eml;9hiwa2.achha-do-anla-il-aha-ila-lah.shop;4;host é IP;inconclusivo;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;40;0;0;12;0;0;52;médio
+sample-5515.eml;maxhayart.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;fail;falhou;temperror;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-5530.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;.jpg;0;0;0;0;0;0;0;baixo
+sample-5545.eml;9hiwa1.9amaron.shop;4;host é IP;inconclusivo;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;40;0;0;12;12;0;64;médio
+sample-5560.eml;hinata.coincaps.ai;3;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-5575.eml;sab3atontanks8.vxrrrhn.life;4;host é IP;inconclusivo;não;passou;não listada;passou;pass;passou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-5591.eml;simonroehl.de;4;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-5606.eml;manpowergroup.no;0;sem URL;passou;sem URL;passou;sem URL;passou;softfail;falhou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;12;0;0;0;12;baixo
+sample-5621.eml;itsictnet1.almonkidsobhanah.shop;4;host é IP;inconclusivo;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-5636.eml;prevencontrol.net;1;sem certificado;inconclusivo;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-5651.eml;%atendimentos.net;1;vencido;falhou;não;passou;não listada;passou;temperror;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5666.eml;asawa.chrono.beauty;4;host é IP;inconclusivo;sim (t.co);falhou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;40;0;0;0;0;0;40;médio
+sample-5681.eml;;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-5696.eml;dev.kuroit.co.uk;2;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-5711.eml;bradesco;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5726.eml;;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5741.eml;;1;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-5756.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-5771.eml;correios.com.br;1;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5786.eml;aprimarse.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-5801.eml;sanne de wit;4;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5816.eml;;5;válido;passou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-5831.eml;;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5846.eml;lido.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-5861.eml;southmountainspirits.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-5876.eml;powayimpact.com;4;erro na consulta;inconclusivo;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-5891.eml;;5;válido;passou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-5906.eml;correios344;1;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;temperror;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-5921.eml;methiopical.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-5936.eml;;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5951.eml;staroflifeprodukter.de;3;válido;passou;não;passou;não listada;passou;pass;passou;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;12;12;0;24;baixo
+sample-5966.eml;aprimarse.com;5;válido;passou;não;passou;não listada;passou;none;inconclusivo;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-5981.eml;ecrjsx.centobox41.com;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-5996.eml;bbseguro.com.br;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6011.eml;calungas.com;1;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6026.eml;bomkax.centobox3.com;3;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6041.eml;anamariacorral.info;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6056.eml;smtplw-03.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-6071.eml;correioscliente896;1;vencido;falhou;não;passou;não listada;passou;temperror;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6086.eml;surveymonkeyuser.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-6101.eml;yqyiew.artnwez5.com;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6116.eml;offers4u.sa.com;3;válido;passou;sim (t.ly);falhou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-6131.eml;webykw.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;fail;falhou;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-6146.eml;;5;válido;passou;não;passou;não listada;passou;temperror;inconclusivo;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-6161.eml;offers4u.sa.com;3;vencido;falhou;sim (shorturl.at);falhou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;40;0;0;12;0;0;52;médio
+sample-6176.eml;;2;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6191.eml;aprimarse.com;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-6206.eml;;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6221.eml;;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6236.eml;correios;1;vencido;falhou;não;passou;não listada;passou;temperror;inconclusivo;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6251.eml;rootsaction.org;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-6266.eml;;4;válido;passou;sim (rebrand.ly);falhou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-6281.eml;protege.cll;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-6296.eml;icloud.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;sim;falhou;não;passou;.pdf;0;0;0;0;0;10;10;baixo
+sample-6311.eml;channelworld.maileon.de;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-6326.eml;correios;1;vencido;falhou;não;passou;não listada;passou;temperror;inconclusivo;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6341.eml;correios;1;vencido;falhou;não;passou;não listada;passou;temperror;inconclusivo;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6356.eml;aspernatur.sa.com;3;válido;passou;sim (is.gd);falhou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-6371.eml;landlordtracks.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;sim;falhou;não;passou;.pdf;0;0;0;12;12;10;34;médio
+sample-6386.eml;ripple.blog.net;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;12;12;0;24;baixo
+sample-6401.eml;emails.faceonlive.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-6417.eml;offers4u.sa.com;3;válido;passou;sim (is.gd);falhou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-6432.eml;recovery.com;2;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-6447.eml;detran;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6462.eml;bradesco.com.br;1;vencido;falhou;não;passou;não listada;passou;temperror;inconclusivo;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6477.eml;unaeduci.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-6492.eml;;4;válido;passou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-6507.eml;icloud.com;5;erro na consulta;inconclusivo;não;passou;não listada;passou;pass;passou;fail;falhou;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-6522.eml;offers4u.sa.com;3;válido;passou;sim (is.gd);falhou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-6537.eml;luckypromos.sa.com;3;vencido;falhou;sim (is.gd);falhou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;40;0;0;12;0;0;52;médio
+sample-6552.eml;lhj7qe80zo.com;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6567.eml;hotdeals.sa.com;3;host é IP;inconclusivo;não;passou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-6582.eml;zhishangmingzhan.com;4;sem certificado;inconclusivo;não;passou;não listada;passou;pass;passou;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-6597.eml;topoffers.sa.com;3;host é IP;inconclusivo;não;passou;não listada;passou;pass;passou;fail;falhou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-6612.eml;arba.gov.ar;1;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-6627.eml;detran;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6642.eml;rsrpcdskjp.cjscfxpktp.cfd;5;erro na consulta;inconclusivo;não;passou;não listada;passou;pass;passou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-6657.eml;telekom.com;5;vencido;falhou;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6672.eml;discounts.sa.com;3;host é IP;inconclusivo;não;passou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-6687.eml;telekom.com;4;vencido;falhou;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6702.eml;zhishangmingzhan.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-6717.eml;;2;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-6732.eml;zhishangmingzhan.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-6747.eml;lovedale.edu.za;3;válido;passou;sim (is.gd);falhou;não listada;passou;pass;passou;fail;falhou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-6762.eml;hotdeals.sa.com;3;host é IP;inconclusivo;não;passou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-6777.eml;bradesco;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6792.eml;thelocal.de;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;fail;falhou;fail;falhou;quarantine;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6807.eml;sumotocatv.jp;0;sem URL;passou;sem URL;passou;sem URL;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-6822.eml;correios;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6837.eml;discounts.sa.com;4;válido;passou;sim (is.gd);falhou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-6852.eml;icloud.com;5;erro na consulta;inconclusivo;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-6867.eml;rwmfgconsulting.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-6882.eml;correios;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6897.eml;afaghehekmat.ir;2;válido;passou;não;passou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;12;0;0;12;baixo
+sample-6912.eml;cusipup.de;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-6927.eml;elcontainer.cl;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-6942.eml;ffkja.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;.ics;0;0;0;0;0;0;0;baixo
+sample-6957.eml;telekom.com;4;válido;passou;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-6972.eml;snowymespilus.com;3;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-6987.eml;vidsens.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-7002.eml;receita;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7017.eml;mercadolivre;2;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-7032.eml;correios;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7047.eml;lv03.snokhk.shop;4;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-7062.eml;;4;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7077.eml;;4;sem certificado;inconclusivo;não;passou;não listada;passou;none;inconclusivo;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7092.eml;rwmfgconsulting.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-7107.eml;nitrokey.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-7122.eml;discounts.sa.com;4;válido;passou;sim (is.gd);falhou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-7137.eml;ymirpress.com;2;válido;passou;não;passou;não listada;passou;pass;passou;fail;falhou;pass;passou;none;não;passou;não;passou;—;0;0;0;12;0;0;12;baixo
+sample-7152.eml;'derila-schlafl��sung-dnmih.gostarmedia.com;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7167.eml;;4;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7182.eml;;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7197.eml;;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7212.eml;bankofchina.com;0;sem URL;passou;sem URL;passou;sem URL;passou;fail;falhou;none;inconclusivo;fail;falhou;quarantine;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-7227.eml;qp-mail.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-7242.eml;portlegonlifestyles.de;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-7257.eml;ledger;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-7272.eml;aaa;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7287.eml;floorcoveringsinternational.com;3;válido;passou;não;passou;não listada;passou;pass;passou;fail;falhou;pass;passou;none;não;passou;não;passou;—;0;0;0;12;0;0;12;baixo
+sample-7302.eml;;4;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7317.eml;yspcv;3;vencido;falhou;sim (is.gd);falhou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;40;0;12;12;12;0;76;alto
+sample-7332.eml;omahamobiletruckrepairservice.com;5;vencido;falhou;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7347.eml;trustwallet-nanoweb3.com;2;vencido;falhou;não;passou;listada (SOCIAL_ENGINEERING);falhou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;14;12;12;12;0;70;alto
+sample-7362.eml;adquiraseuplanobr.com.br;3;vencido;falhou;não;passou;não listada;passou;ausente;inconclusivo;pass;passou;ausente;inconclusivo;—;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-7377.eml;quibusdam.sa.com;4;válido;passou;sim (is.gd);falhou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-7392.eml;cabinet-sudconseil.com;2;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7407.eml;gmail.com;5;vencido;falhou;sim (bit.ly);falhou;não listada;passou;pass;passou;pass;passou;pass;passou;none;sim;falhou;não;passou;.pdf;40;0;0;0;0;10;50;médio
+sample-7422.eml;a-teamremovals.co.uk;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-7437.eml;mfkh.hu;1;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-7452.eml;alfandega.com.br-correios;1;válido;passou;não;passou;não listada;passou;temperror;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-7467.eml;%encomenda.online;1;vencido;falhou;não;passou;não listada;passou;temperror;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7482.eml;theskimm.com;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;fail;falhou;fail;falhou;quarantine;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7497.eml;aphoriavermetid.com;2;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-7512.eml;cityopp.com;1;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;.png;0;0;0;0;0;0;0;baixo
+sample-7527.eml;;4;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7542.eml;anchorsawayfh.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-7557.eml;%notificacaoreceitafederal.com;1;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-7572.eml;receitafederal956840;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7587.eml;ubrixhomes.com;0;sem URL;passou;sem URL;passou;sem URL;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-7602.eml;myhealthcarequotes.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-7617.eml;mg.caesar.it;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-7632.eml;surveymonkeyuser.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-7647.eml;imaker.kr;2;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7662.eml;tafmail.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-7677.eml;github.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-7692.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-7707.eml;haychembd.com;3;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7722.eml;regularizedetranid117793;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7737.eml;executive-solution.com;2;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;sim;falhou;não;passou;.ics .pdf;20;0;0;0;0;10;30;médio
+sample-7752.eml;amexpremiumid157835;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7767.eml;mail.bebopstation.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-7782.eml;amexpremiumid009724;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7797.eml;abenicotinic.quest;4;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-7812.eml;regularizeid914631;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7827.eml;telekom.com;4;válido;passou;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-7842.eml;offers4u777.com;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-7857.eml;boe-pulse-coffre-3io7-577502-3.firebaseapp.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-7872.eml;amfex.net;2;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-7887.eml;mail-serve.net;2;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-7902.eml;lystloc.com;5;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-7917.eml;tfddgoccasioolumnist.de;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-7932.eml;shcms.org;5;válido;passou;não;passou;não listada;passou;none;inconclusivo;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-7947.eml;;3;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-7962.eml;amexblackid893714;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-7977.eml;zbxyb.tarahumarentoderm.fun;2;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-7992.eml;amexpremiumid653657;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-8007.eml;gmail.com;4;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-8022.eml;headnutty.com;2;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;.ics;20;0;0;0;0;0;20;baixo
+sample-8037.eml;fearineas.com;2;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-8052.eml;crous-montpellier.fr;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-8067.eml;trendyso.za.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-8082.eml;fgjknklik.onmicrosoft.com;4;host é IP;inconclusivo;não;passou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-8097.eml;mediamarkt.de;4;válido;passou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-8112.eml;notification.circle.so;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-8127.eml;intratuin.nl;5;válido;passou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;12;12;0;24;baixo
+sample-8142.eml;amexid242160;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-8157.eml;info.ncwu.edu;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-8172.eml;aok.de;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-8187.eml;smkn1plosoklaten.sch.id;5;vencido;falhou;sim (buff.ly);falhou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;40;0;0;0;0;0;40;médio
+sample-8202.eml;extraordinaryeyewear.com;2;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-8217.eml;solanagearzni.com;5;válido;passou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;12;12;0;24;baixo
+sample-8232.eml;5s51bac2wvo0.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-8247.eml;bck6qaucupay.com;4;válido;passou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;12;12;0;24;baixo
+sample-8262.eml;bradesco.com.br;1;vencido;falhou;não;passou;não listada;passou;softfail;falhou;fail;falhou;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-8277.eml;cgbedugt.onmicrosoft.com;2;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-8292.eml;kingschip.cd;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-8307.eml;bradesco.com.br;1;vencido;falhou;não;passou;não listada;passou;softfail;falhou;fail;falhou;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-8322.eml;ks.teleperformance.com;2;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;12;0;0;0;12;baixo
+sample-8337.eml;telekom.com;4;válido;passou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;12;12;0;24;baixo
+sample-8352.eml;'fkdykcpqco.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-8367.eml;info.dreams.mail.pl;2;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-8382.eml;euronics.it.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-8397.eml;omahasteakshrx.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-8412.eml;antivirus-secure.it.com;4;válido;passou;sim (t.co);falhou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-8427.eml;494900rctaregular;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-8442.eml;telekom.com;5;válido;passou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;12;12;0;24;baixo
+sample-8457.eml;linyal.xyz;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-8472.eml;letsdefend.io;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-8487.eml;amv.edu.np;1;válido;passou;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-8502.eml;telekom.com;4;válido;passou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;12;12;0;24;baixo
+sample-8517.eml;bol.com;5;válido;passou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;12;12;0;24;baixo
+sample-8532.eml;shcms.org;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-8547.eml;base4-5722a.firebaseapp.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-8562.eml;numzaan.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;12;0;0;12;baixo
+sample-8577.eml;acc1-d0cda.firebaseapp.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-8592.eml;dragonlab.com.vn;1;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-8607.eml;;4;sem certificado;inconclusivo;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-8622.eml;yander6-86008.firebaseapp.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-8637.eml;telekom.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-8652.eml;acc9-f1a4c.firebaseapp.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-8667.eml;yander3.firebaseapp.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-8682.eml;news.netto.de;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-8697.eml;perfect7-ab5a1.firebaseapp.com;4;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-8712.eml;shcms.org;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-8727.eml;cloud-storagexes.com;4;válido;passou;não;passou;não listada;passou;pass;passou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;12;12;0;24;baixo
+sample-8742.eml;info.ajudavoceappjunto.online;2;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-8757.eml;github.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-8772.eml;ankara2-afd8c.firebaseapp.com;4;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-8787.eml;siriusxmdyp.com;4;erro na consulta;inconclusivo;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-8802.eml;siriusxmjqu.com;4;sem certificado;inconclusivo;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-8817.eml;emailaviso.com.br;2;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-8832.eml;����������������-����������������������������.��������;5;válido;passou;não;passou;não listada;passou;fail;falhou;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-8847.eml;acc5-af6ee.firebaseapp.com;4;vencido;falhou;sim (tinyurl.com);falhou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;40;0;0;0;12;0;52;médio
+sample-8862.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;sim;falhou;não;passou;.pdf;0;0;0;0;0;10;10;baixo
+sample-8877.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-8892.eml;duty.smartonlinely.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-8907.eml;������cloudsupportes������;5;vencido;falhou;sim (tinyurl.com);falhou;não listada;passou;none;inconclusivo;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;40;0;12;12;12;0;76;alto
+sample-8922.eml;events.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-8937.eml;prot5-ccfac.firebaseapp.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-8952.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;sim;falhou;não;passou;.pdf;0;0;0;0;0;10;10;baixo
+sample-8967.eml;shcms.org;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-8982.eml;manage7-9124e.firebaseapp.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-8997.eml;base1-5f099.firebaseapp.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-9012.eml;shcms.org;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-9027.eml;deck.socialja.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-9042.eml;deck.socialja.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-9057.eml;mail.beehiiv.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-9072.eml;mlsavage4.firebaseapp.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-9087.eml;vera-regan1.firebaseapp.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-9102.eml;trent4-c7bc2.firebaseapp.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-9117.eml;auxa558iii09jz268su3seyz8k7y.com;3;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-9132.eml;regi-13.firebaseapp.com;4;sem certificado;inconclusivo;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-9147.eml;ronruiztreasures.com;0;sem URL;passou;sem URL;passou;sem URL;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-9162.eml;e.kajabimail.net;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-9177.eml;outlook.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;fail;falhou;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-9192.eml;abt2-73537.firebaseapp.com;4;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-9207.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;sim;falhou;não;passou;.pdf;0;0;0;0;0;10;10;baixo
+sample-9222.eml;��������������������������������-����������������������������-client-10303597.de;5;válido;passou;não;passou;não listada;passou;fail;falhou;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-9237.eml;sync-ledger1.firebaseapp.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-9252.eml;moreno1-2982c.firebaseapp.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-9267.eml;deck.socialja.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-9282.eml;dwcbv-bdb24.firebaseapp.com;4;vencido;falhou;sim (is.gd);falhou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;40;0;0;0;12;0;52;médio
+sample-9297.eml;netro-51d1c.firebaseapp.com;5;válido;passou;sim (is.gd);falhou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-9312.eml;drop5-ec30d.firebaseapp.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-9327.eml;jtidrive.ca;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-9342.eml;fms-11-sed03.firebaseapp.com;2;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-9357.eml;gmail.com;2;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-9372.eml;manager-2-f801a.firebaseapp.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-9387.eml;rfasaf-b17ee.firebaseapp.com;2;vencido;falhou;sim (tinyurl.com);falhou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;40;0;0;0;12;0;52;médio
+sample-9402.eml;����������������������������-client-44423334.��������;5;vencido;falhou;não;passou;não listada;passou;temperror;inconclusivo;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-9417.eml;pier.socialbl.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-9432.eml;houssaine-8fb71.firebaseapp.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-9447.eml;market-28b39.firebaseapp.com;4;válido;passou;sim (bit.ly);falhou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-9462.eml;;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-9477.eml;pier.socialbl.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-9492.eml;keithprojct.firebaseapp.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-9507.eml;;1;erro na consulta;inconclusivo;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-9522.eml;project-bad3e5ad-b7db-445d-9f0.firebaseapp.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-9537.eml;frances4-e8377.firebaseapp.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-9552.eml;pier.socialbl.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;fail;falhou;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-9567.eml;bft11-487318.firebaseapp.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-9582.eml;tfunds.vc;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;none;inconclusivo;pass;passou;none;não;passou;não;passou;—;0;0;0;12;0;0;12;baixo
+sample-9597.eml;trunk.prismforgelab.com;3;válido;passou;não;passou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;none;não;passou;não;passou;—;0;0;0;12;0;0;12;baixo
+sample-9612.eml;slave.socialou.com;3;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-9627.eml;ducimus.sa.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-9642.eml;svepdev.firebaseapp.com;4;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-9657.eml;bbabaa-77fe8.firebaseapp.com;3;válido;passou;sim (is.gd);falhou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-9672.eml;oral.18678.optionmail.xyz;3;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-9687.eml;hotmyall.firebaseapp.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-9702.eml;masome-16000.firebaseapp.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-9717.eml;;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-9732.eml;minc.ind.br;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;quarantine;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-9747.eml;frances9-cc4a5.firebaseapp.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-9762.eml;goodworksautorepair.com;5;vencido;falhou;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-9777.eml;kulim.km.edu.my;5;válido;passou;não;passou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;0;0;0;12;0;0;12;baixo
+sample-9792.eml;celio-357c4.firebaseapp.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-9807.eml;madona4.firebaseapp.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-9822.eml;love.smartwatchly.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-9837.eml;taniagreen.org;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-9852.eml;rare.smartwebing.com;2;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-9867.eml;love.smartwatchly.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-9882.eml;duty.smartonlinely.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-9897.eml;market-28b39.firebaseapp.com;4;válido;passou;sim (bit.ly);falhou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;0;0;12;0;32;médio
+sample-9912.eml;mail.shilopar.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-9927.eml;098754pedagiodigital;2;vencido;falhou;não;passou;listada (SOCIAL_ENGINEERING);falhou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;14;12;12;12;0;70;alto
+sample-9942.eml;deck.socialja.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;fail;falhou;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-9957.eml;runschampion.com;5;válido;passou;não;passou;não listada;passou;pass;passou;none;inconclusivo;pass;passou;none;não;passou;não;passou;—;0;0;0;12;0;0;12;baixo
+sample-9972.eml;hockeyrealm.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-9987.eml;ihwdyyvp.fm;3;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-10539.eml;bma.biglobe.ne.jp;1;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-10554.eml;kke.biglobe.ne.jp;1;vencido;falhou;não;passou;não listada;passou;pass;passou;timeout;inconclusivo;pass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-10569.eml;wxjptiqsdyknkr.com;4;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-10584.eml;gmail.com;4;vencido;falhou;sim (tinyurl.com);falhou;não listada;passou;none;inconclusivo;pass;passou;fail;falhou;none;não;passou;não;passou;—;40;0;12;0;12;0;64;médio
+sample-10599.eml;pedagiodigital030366;0;sem URL;passou;sem URL;passou;sem URL;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-10614.eml;volkswagen.co.uk;4;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-10629.eml;outlook.com;1;erro na consulta;inconclusivo;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-10644.eml;legacycr.co;2;vencido;falhou;sim (tinyurl.com);falhou;não listada;passou;pass;passou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;40;0;0;0;12;0;52;médio
+sample-10659.eml;wyejtuhc.com;5;erro na consulta;inconclusivo;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-10674.eml;zselektr.onmicrosoft.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-10689.eml;jwgmedia.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-10704.eml;;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-10719.eml;odzahquwvpiypw;3;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-10734.eml;pedagiodigital896710040;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-10749.eml;������������������������-client-11208565.de;2;vencido;falhou;não;passou;não listada;passou;fail;falhou;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-10764.eml;rtzgameroasin.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-10779.eml;kiofrozenkings2503.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-10794.eml;zsxcyberhereticnet.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-10809.eml;organisation47.onmicrosoft.com;4;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-10824.eml;em6285.amashen.com;5;erro na consulta;inconclusivo;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-10839.eml;detran730133;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-10854.eml;courial.com;2;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-10869.eml;courial.com;2;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-10884.eml;;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-10899.eml;organisation82.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-10914.eml;atyflashfortunepro.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-10929.eml;ghjgamerisons01.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-10944.eml;mail-0fq-nv3.pressworkads.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-10959.eml;bnvgameroud04.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-10974.eml;---syncservice-to51x.40452564.com;4;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-10989.eml;jklfrostbornwarriors.onmicrosoft.com;4;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11004.eml;correiosimportacoes316904;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-11019.eml;intellistack.com;4;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-11034.eml;vbnfootballkinds.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11049.eml;jklfrostbornwarriors.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11064.eml;organisationpero03.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-11079.eml;zenithgrouptng334.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-11094.eml;bisqnetworknews.com;5;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-11109.eml;---syncservice-udxsl.55712403.com;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-11124.eml;jklfootballkinds02.onmicrosoft.com;4;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11139.eml;server.treahub.com.ng;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;sim;falhou;não;passou;.pdf;0;0;0;12;0;10;22;baixo
+sample-11154.eml;marqueetr02.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11169.eml;cdefanplayfball.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11184.eml;---syncservice-rqyli.32627603.com;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-11199.eml;jwgmedia.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-11214.eml;pedagiodigital223245112;0;sem URL;passou;sem URL;passou;sem URL;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-11229.eml;;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-11244.eml;iimu.ac.in;0;sem URL;passou;sem URL;passou;sem URL;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-11259.eml;nombrtotale12.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11274.eml;;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-11289.eml;jklfrostbornwarriors01.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11304.eml;totaliuyt03.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11319.eml;jklfootballkinds02.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11334.eml;gbnfrostbornwarriors01.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11349.eml;bouwman4.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-11364.eml;yhneasytoshareorg.onmicrosoft.com;4;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-11379.eml;iimu.ac.in;1;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-11394.eml;charterschools.ae;1;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-11409.eml;wxcfootballkinds.onmicrosoft.com;3;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-11424.eml;costcomembershipjls.com;5;erro na consulta;inconclusivo;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-11439.eml;nombrtotale11.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11454.eml;oiufencecontractorseo02.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11469.eml;estudante.sesisenai.org.br;4;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-11484.eml;orders.thestorewoerden.nl;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-11499.eml;univim.edu.mx;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;permerror;inconclusivo;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-11514.eml;mail.drivethroughlottery.com;3;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-11529.eml;comune.ortadiatella.ce.it;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-11544.eml;totaliuyt03.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11559.eml;oiufencecontractorseo.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11574.eml;jwgmedia.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-11589.eml;totaliuyt03.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11604.eml;vousconnlaide01.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11619.eml;collins351.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-11634.eml;tlatin.achamaldragahariktarstore.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11649.eml;jwgmedia.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-11664.eml;bcvgameronis333.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-11679.eml;bghgoaldrafthq01.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11694.eml;avali.ar;3;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-11709.eml;equipotacticonavi.com.mx;1;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-11724.eml;gbnfrostbornwarriors02.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11739.eml;hjnghattrickleaguepl01.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11754.eml;rtygolyron.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11769.eml;aqwfrostbornwarriors02.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11784.eml;;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-11799.eml;iimu.ac.in;4;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-11814.eml;infoprotesh33.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-11829.eml;;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-11844.eml;elhatus4dkesayanganstore.onmicrosoft.com;4;válido;passou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-11859.eml;qsdgoaldrafthq01.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11874.eml;infoyuntech44.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;fail;falhou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-11889.eml;ghjgamerisons04.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11904.eml;ghjgamerisons04.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11919.eml;sdksipbpk.penabur.sch.id;4;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-11934.eml;uiogamerisons01.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11949.eml;gbnfrostbornwarriors02.onmicrosoft.com;5;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-11964.eml;ghjgamerisons04.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11979.eml;uytfrozenkings25.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-11994.eml;itdonbosco.org;4;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;fail;falhou;none;não;passou;não;passou;—;0;0;0;0;12;0;12;baixo
+sample-12009.eml;ufpso.edu.co;4;válido;passou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;0;0;0;0;0;0;0;baixo
+sample-12024.eml;gbnfrostbornwarriors02.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-12039.eml;;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;permerror;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12054.eml;detran091671;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12069.eml;correios596896;1;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12084.eml;rennyconceptos.com;3;vencido;falhou;não;passou;não listada;passou;pass;passou;fail;falhou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;12;0;0;32;médio
+sample-12099.eml;bnvgameroud04.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-12114.eml;����������������������������������������������������������������������������-���;5;vencido;falhou;não;passou;não listada;passou;temperror;inconclusivo;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12129.eml;brtgameterion03.onmicrosoft.com;4;válido;passou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;0;12;0;24;baixo
+sample-12144.eml;st-winoc.fr;1;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;bestguesspass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-12159.eml;pedagiodigital694277;2;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12174.eml;����������������������������-client-43992931.��������;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12189.eml;gbnfrostbornwarriors02.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-12204.eml;uiogamerisons01.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-12219.eml;brtgameterion02.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-12234.eml;bnvftbfantay.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-12249.eml;��������������������-cooler-������������������������-97925227.��������;3;válido;passou;não;passou;não listada;passou;softfail;falhou;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-12264.eml;aqwfrostbornwarriors02.onmicrosoft.com;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;pass;passou;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;0;12;0;44;médio
+sample-12279.eml;vc0y3xnhdsrthuhtjtpdk3c0tg5a;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12294.eml;qrskbxpcotsptsa.com;5;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-12309.eml;maill.niaragwa.skin;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-12324.eml;fxwcxqnlridnad;4;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-12339.eml;oggragt.��������;4;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12354.eml;mail.befunhub.biz;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-12369.eml;sistemadeinfracao344676;2;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12384.eml;������������-client-72053902.��������;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12399.eml;bxkjyqxlc.com.br;3;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12414.eml;desenrolabrasil602986.com;2;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12429.eml;vmpkhzjdtopsjj;4;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12444.eml;cdlwrrlqbjbwzg;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-12459.eml;qnxvshe.com;5;válido;passou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-12474.eml;imjanrytjcziui;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12489.eml;lemoncasino.de-oxynrsqea0z9vaj7fqzwtz6lti0jjk23pceejzpb;5;vencido;falhou;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12504.eml;adbr7w8h5.com.br;3;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12519.eml;gmail.com;0;sem URL;passou;sem URL;passou;sem URL;passou;softfail;falhou;none;inconclusivo;fail;falhou;none;não;passou;não;passou;—;0;0;12;12;12;0;36;médio
+sample-12534.eml;5urlx1qt1jmtp8fgghaqj1gw5ytsb2k5t0mqj6ch6ri5s09nr2oss36jzpgp.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-12549.eml;;4;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12564.eml;;4;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12579.eml;conenct.pliktta.skin;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-12594.eml;fxphnbqyuzsbil;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12609.eml;desenrolabrasil605136;2;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12624.eml;swoiofq.com;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12639.eml;qxmzniqnwuzvjc;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12654.eml;gdvdbil.com;5;válido;passou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;0;0;0;12;12;0;24;baixo
+sample-12669.eml;kqhbllz.com;4;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-12684.eml;hrwxnlw.com;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12699.eml;lqxahsewvmfovk;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12714.eml;lgzbkmnclmfqwf;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-12729.eml;1dtacb18k50e1dvgz3o56hl1hw7iultwgbjtf7zmf0b4b4e1s089ln6zsr4w.com;5;vencido;falhou;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12744.eml;;5;vencido;falhou;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;temperror;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12759.eml;dqyyoyv.��������;4;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12774.eml;kflp2us1eagdbqnumis6z7urmsax;5;vencido;falhou;não;passou;não listada;passou;softfail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12789.eml;xqzum0g2c3dcqeftx81bexjccuqpyfpxoiuqpheai00jg4e6d9mafxs8b115.com;5;vencido;falhou;não;passou;não listada;passou;pass;passou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;0;12;12;0;44;médio
+sample-12804.eml;ktkwqhqcdegrmr;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12819.eml;igymhb1hn1z9mge2nb9i5fgol2pd;5;vencido;falhou;não;passou;não listada;passou;fail;falhou;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12834.eml;ijewf16uxq9goh7z44zfobbxviwcj9oef5q0wmp8jqlpv88c7onazsxujv54.com;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;none;inconclusivo;none;inconclusivo;none;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
+sample-12849.eml;clozap.bazamedyczna.net;5;vencido;falhou;não;passou;não listada;passou;pass;passou;pass;passou;pass;passou;none;não;passou;não;passou;—;20;0;0;0;0;0;20;baixo
+sample-12864.eml;zqitjgm.����;5;vencido;falhou;não;passou;não listada;passou;none;inconclusivo;ausente;inconclusivo;ausente;inconclusivo;—;não;passou;não;passou;—;20;0;12;12;12;0;56;médio
