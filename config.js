@@ -1,0 +1,14 @@
+// Configuração padrão da extensão.
+// As chaves de API NÃO ficam mais no código: são informadas na página de Opções
+// (clique direito no ícone > Opções, ou o botão ⚙️ no painel) e guardadas no
+// armazenamento local do navegador. Os valores abaixo só valem se as Opções estiverem vazias.
+const CONFIG = {
+  SAFE_BROWSING_KEY: '',
+  GEMINI_API_KEY: '',
+  GEMINI_MODELO: 'gemini-3.5-flash-lite',
+
+  // Certificado: obtido do crt.sh (Certificate Transparency), sem chave.
+
+  // Base de teste (somente leitura, via GitHub).
+  PHISHING_POT: { dono: 'rf-peixoto', repo: 'phishing_pot', ramo: 'main', pasta: 'email' }
+};

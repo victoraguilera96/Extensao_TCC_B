@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Análise de Segurança SOC</title>
+    <style>
+        /* Plus Jakarta Sans (variável, pesos 200–800), incluída na extensão — licença OFL em fonts/ */
+        @font-face {
+            font-family: 'Plus Jakarta Sans';
+            font-style: normal;
+            font-weight: 200 800;
+            font-display: swap;
+            src: url('fonts/PlusJakartaSans.woff2') format('woff2-variations'), url('fonts/PlusJakartaSans.woff2') format('woff2');
+        }
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --input-bg: rgba(15, 23, 42, 0.6);
+            --res-bg: #0b1329;
+            --res-border: #1e293b;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --badge-pass-bg: rgba(16, 185, 129, 0.2);
+            --badge-pass-text: #10b981;
+            --badge-fail-bg: rgba(239, 68, 68, 0.2);
+            --badge-fail-text: #ef4444;
+            --badge-warn-bg: rgba(245, 158, 11, 0.2);
+            --badge-warn-text: #f59e0b;
+            --badge-info-bg: rgba(59, 130, 246, 0.2);
+            --badge-info-text: #60a5fa;
+            --font-mono: 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+        }
+ 
+        [data-theme="light"] {
+            --bg-color: #f1f5f9;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --card-border: rgba(0, 0, 0, 0.08);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --input-bg: #ffffff;
+            --res-bg: #f8fafc;
+            --res-border: #cbd5e1;
+            --accent-blue: #2563eb;
+            --accent-cyan: #0891b2;
+            --badge-info-text: #1d4ed8;
+            --badge-pass-text: #047857;
+            --badge-fail-text: #b91c1c;
+            --badge-warn-text: #b45309;
+        }
+ 
+        body {
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+            width: 100%;
+            margin: 0;
+            padding: 14px;
+            box-sizing: border-box;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            transition: background-color 0.3s, color 0.3s;
+        }
+ 
+        /* Botões e campos não herdam a fonte por padrão */
+        button, input, select { font-family: inherit; }
+
+        button:focus-visible, input:focus-visible, textarea:focus-visible {
+            outline: 2px solid var(--accent-cyan);
+            outline-offset: 2px;
+        }
+ 
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding: 10px 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+        }
+ 
+        .header-title { font-size: 14px; font-weight: 700; color: var(--accent-cyan); margin: 0; text-transform: none; letter-spacing: 0; }
+        .header-top .theme-toggle-btn { white-space: nowrap; min-width: 30px; }
+        .header-title { white-space: nowrap; }
+ 
+        .theme-toggle-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+ 
+        .btn-auto-master {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.25);
+        }
+ 
+        .btn-auto-master:disabled, button.action-btn:disabled { opacity: 0.6; cursor: wait; }
+        /* Checklist de progresso dentro do botão principal */
+        .btn-auto-master .btn-text { text-align: center; line-height: 1.5; min-width: 0; flex: 0 1 auto; }
+        .btn-auto-master .spinner { flex-shrink: 0; }
+
+        /* Animação ao passar o mouse (mesma do card de ajuda): o botão sobe, o brilho
+           aumenta, o ⚡ dá um pulo e um reflexo de luz atravessa o botão */
+        .btn-auto-master {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s cubic-bezier(.2, .7, .2, 1), box-shadow 0.3s, filter 0.3s;
+        }
+        .btn-auto-master::after {
+            content: '';
+            position: absolute; top: 0; bottom: 0; left: -60%; width: 45%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transform: skewX(-20deg);
+            pointer-events: none;
+        }
+        .icone-raio { display: inline-block; flex-shrink: 0; transform-origin: 50% 100%; }
+        .btn-auto-master:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.35);
+        }
+        .btn-auto-master:hover:not(:disabled) .icone-raio { animation: pulo-escudo 0.6s cubic-bezier(.2, .7, .2, 1); }
+        .btn-auto-master:hover:not(:disabled)::after { animation: reflexo 0.7s 0.1s ease-out; }
+        .btn-auto-master:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+        .btn-auto-master:disabled .icone-raio { display: none; }
+        @keyframes reflexo { from { left: -60%; } to { left: 120%; } }
+        @media (prefers-reduced-motion: reduce) {
+            .btn-auto-master:hover:not(:disabled) { transform: none; }
+            .btn-auto-master:hover:not(:disabled) .icone-raio,
+            .btn-auto-master:hover:not(:disabled)::after { animation: none; }
+        }
+        .btn-auto-master.em-progresso:disabled { opacity: 0.95; }
+        .passo { white-space: nowrap; }
+        .passo-sep { opacity: 0.6; }
+ 
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+ 
+        /* Base de teste: visualmente separada dos módulos de produção */
+        .card-teste { border: 1px dashed var(--accent-cyan); }
+
+        /* Linha de destaque do cabeçalho conforme o risco da última análise */
+        .header-top { border-bottom-width: 1px; transition: border-color 0.4s, box-shadow 0.4s; }
+        .header-top.destaque-low { border-bottom-color: #10b981; box-shadow: inset 0 -3px 0 #10b981; }
+        .header-top.destaque-medium { border-bottom-color: #f59e0b; box-shadow: inset 0 -3px 0 #f59e0b; }
+        .header-top.destaque-high { border-bottom-color: #ef4444; box-shadow: inset 0 -3px 0 #ef4444; }
+
+        /* Card de ajuda / tela inicial */
+        .card-ajuda {
+            border-color: rgba(6, 182, 212, 0.35);
+            transition: transform 0.3s cubic-bezier(.2, .7, .2, 1), border-color 0.3s, box-shadow 0.3s;
+        }
+        /* Animação ao passar o mouse: o card sobe um pouco, a borda acende,
+           o escudo dá um "pulo" e o ✓ é redesenhado */
+        .card-ajuda:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.15);
+        }
+        .ajuda-escudo { transform-box: fill-box; transform-origin: 50% 100%; }
+        .ajuda-check { stroke-dasharray: 20; stroke-dashoffset: 0; }
+        .ajuda-envelope { transition: stroke 0.3s; }
+        .card-ajuda:hover .ajuda-escudo { animation: pulo-escudo 0.6s cubic-bezier(.2, .7, .2, 1); }
+        .card-ajuda:hover .ajuda-check { animation: desenhar-check 0.5s 0.15s ease-out backwards; }
+        .card-ajuda:hover .ajuda-envelope { stroke: var(--accent-cyan); }
+        @keyframes pulo-escudo {
+            0% { transform: translateY(0) scale(1) rotate(0); }
+            35% { transform: translateY(-4px) scale(1.08) rotate(-6deg); }
+            65% { transform: translateY(0) scale(0.98) rotate(3deg); }
+            100% { transform: translateY(0) scale(1) rotate(0); }
+        }
+        @keyframes desenhar-check { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
+        @media (prefers-reduced-motion: reduce) {
+            .card-ajuda:hover { transform: none; }
+            .card-ajuda:hover .ajuda-escudo, .card-ajuda:hover .ajuda-check { animation: none; }
+        }
+        #ajuda-passos { margin-top: 10px; }
+        #ajuda-passos[hidden] { display: none; }
+        #btn-ajuda-passos { margin-top: 2px; }
+        .card-ajuda[hidden] { display: none; }
+        .ajuda-topo { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+        .ajuda-topo svg { flex: 0 0 64px; }
+        .ajuda-topo p { margin: 0; font-size: 12px; line-height: 1.5; }
+        .ajuda-passos { margin: 0 0 10px; }
+        .ajuda-passos h3 { font-size: 11px; font-weight: 700; margin: 0 0 4px; color: var(--text-primary); }
+        .ajuda-passos ol { margin: 0; padding-left: 18px; font-size: 11px; line-height: 1.6; color: var(--text-secondary); }
+        .ajuda-passos:last-of-type { margin-bottom: 0; }
+        kbd {
+            font-family: var(--font-mono); font-size: 10px; padding: 1px 5px; border-radius: 4px;
+            border: 1px solid var(--card-border); background: var(--input-bg); color: var(--text-primary);
+        }
+        .theme-toggle-btn[aria-pressed="true"] { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+        /* Botão ⓘ e balão explicativo */
+        .legenda-auth { display: flex; gap: 14px; font-size: 11px; color: var(--text-secondary); margin: -4px 0 10px; }
+
+        /* Termo explicável: ícone do protocolo + nome com sublinhado pontilhado */
+        .info-termo {
+            display: inline-flex; align-items: center; gap: 4px; padding: 0; margin: 0;
+            background: none; border: none; color: inherit; font: inherit; cursor: help;
+        }
+        .info-termo svg {
+            width: 13px; height: 13px; flex-shrink: 0; color: var(--accent-cyan);
+            transition: transform 0.25s cubic-bezier(.2, .7, .2, 1);
+        }
+        .info-termo .termo {
+            border-bottom: 1.5px dotted var(--text-secondary); line-height: 1.25;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .info-termo:hover .termo, .info-termo:focus-visible .termo { color: var(--accent-cyan); border-bottom-color: var(--accent-cyan); }
+        .info-termo:hover svg, .info-termo:focus-visible svg { transform: scale(1.18) rotate(-6deg); }
+        .info-termo:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; border-radius: 3px; }
+        /* Termos dentro dos títulos dos cards: mesmo tamanho e caixa alta do título */
+        .card h2 .info-termo { gap: 3px; vertical-align: -1px; }
+        .card h2 .nw { white-space: nowrap; } /* o parêntese não fica sozinho no fim da linha */
+        .card h2 .info-termo svg { width: 12px; height: 12px; }
+        .card h2 .info-termo .termo { border-bottom-width: 1px; }
+        .fatores .info-termo { font-family: var(--font-mono); font-weight: 700; color: var(--text-primary); vertical-align: baseline; }
+        @media (prefers-reduced-motion: reduce) { .info-termo:hover svg, .info-termo:focus-visible svg { transform: none; } }
+        #balao {
+            position: fixed; z-index: 1000; max-width: 250px; padding: 8px 10px; border-radius: 6px;
+            background: #0b1220; color: #f1f5f9; border: 1px solid var(--accent-cyan);
+            font-size: 11px; line-height: 1.45; box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+            pointer-events: none; text-transform: none; font-weight: 400; letter-spacing: 0;
+        }
+        #balao[hidden] { display: none; }
+
+        /* Aviso (toast) de análise concluída */
+        #toast {
+            position: fixed; left: 50%; bottom: 14px; transform: translate(-50%, 20px); opacity: 0;
+            z-index: 1001; padding: 9px 14px; border-radius: 20px; cursor: pointer;
+            background: #0b1220; color: #f8fafc; border: 1px solid var(--accent-cyan);
+            font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+            transition: opacity 0.25s, transform 0.25s;
+        }
+        #toast.visivel { opacity: 1; transform: translate(-50%, 0); }
+        #toast.low { border-color: #10b981; } #toast.medium { border-color: #f59e0b; } #toast.high { border-color: #ef4444; }
+        #toast[hidden] { display: none; }
+ 
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 8px;
+            min-height: 20px;
+        }
+ 
+        /* Escala única de títulos: h1 só no cabeçalho do painel; todos os cards usam h2 */
+        h1, h2 { margin: 0; }
+        .card h2 {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1.3;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+ 
+        .nota { font-size: 11px; color: var(--text-secondary); line-height: 1.45; margin: 0 0 10px; }
+        .nota a { color: var(--accent-cyan); }
+ 
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--card-border);
+            background-color: var(--input-bg);
+            color: var(--text-primary);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: var(--font-mono);
+            font-size: 11px;
+        }
+ 
+        textarea {
+            height: 55px;
+            resize: none;
+            overflow-y: hidden;
+            margin-bottom: 8px;
+            transition: height 0.2s ease;
+        }
+ 
+        .resultado-campo { background-color: var(--res-bg); border-color: var(--res-border); }
+ 
+        button.action-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: white;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+ 
+        .linha { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+        .linha > button.action-btn { margin-bottom: 0; }
+
+        /* Transições suaves nos botões */
+        button.action-btn, .btn-detalhes, .mini-btn, .theme-toggle-btn {
+            transition: filter 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
+                        color 0.2s ease, transform 0.12s ease, opacity 0.2s ease;
+        }
+        button.action-btn:hover:not(:disabled) { filter: brightness(1.08); }
+        .btn-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.09) !important; border-color: var(--accent-cyan) !important; }
+        button.action-btn:active:not(:disabled), .btn-detalhes:active, .mini-btn:active, .theme-toggle-btn:active { transform: scale(0.98); }
+        .seta-ia { display: inline-block; font-size: 10px; transition: transform 0.28s cubic-bezier(.2, .7, .2, 1); }
+        #btn-mostrar-ia[aria-expanded="true"] .seta-ia { transform: rotate(180deg); }
+        #btn-mostrar-ia:disabled .seta-ia { display: none; }
+ 
+        .mini-btn {
+            flex: 0 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            padding: 7px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+ 
+        .check { display: flex; gap: 6px; align-items: center; font-size: 11px; color: var(--text-secondary); margin-bottom: 8px; }
+ 
+        /* Seleção de componentes do score (ablação) */
+        .selecao-score {
+            margin-top: 12px;
+            margin-bottom: 0;
+            padding: 8px 10px;
+            background-color: var(--res-bg);
+            border: 1px solid var(--res-border);
+            border-radius: 6px;
+        }
+        .selecao-score summary {
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .selecao-score summary span { font-weight: 400; font-family: var(--font-mono); }
+        .selecao-score .check { margin-bottom: 5px; align-items: flex-start; }
+        .selecao-score .check input { margin-top: 1px; }
+        .selecao-score fieldset { border: none; padding: 0; margin: 8px 0 6px; }
+        .selecao-score legend { font-size: 11px; font-weight: 700; color: var(--text-secondary); padding: 0; margin-bottom: 4px; }
+        #lista-componentes { margin-top: 8px; }
+ 
+        .spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #ffffff;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+ 
+        @keyframes spin { to { transform: rotate(360deg); } }
+ 
+        .skeleton-loading { animation: skeleton-pulse 1.5s infinite ease-in-out; opacity: 0.6; }
+ 
+        @keyframes skeleton-pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+ 
+        @media (prefers-reduced-motion: reduce) {
+            .spinner, .skeleton-loading { animation: none; }
+            * { transition: none !important; }
+        }
+ 
+        .badge-container { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+        .badge {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+ 
+        .badge-pass { background: var(--badge-pass-bg); color: var(--badge-pass-text); border: 1px solid var(--badge-pass-text); }
+        .badge-fail { background: var(--badge-fail-bg); color: var(--badge-fail-text); border: 1px solid var(--badge-fail-text); }
+        .badge-warn { background: var(--badge-warn-bg); color: var(--badge-warn-text); border: 1px solid var(--badge-warn-text); }
+        .badge-info { background: var(--badge-info-bg); color: var(--badge-info-text); border: 1px solid var(--badge-info-text); }
+ 
+        .status-box {
+            display: none;
+            padding: 8px;
+            font-weight: bold;
+            font-size: 11px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-align: center;
+            border: 1px solid var(--res-border);
+            background: var(--res-bg);
+        }
+        .status-box.status-pass { color: var(--badge-pass-text); border-color: var(--badge-pass-text); }
+        .status-box.status-fail { color: var(--badge-fail-text); border-color: var(--badge-fail-text); }
+        .status-box.status-warn { color: var(--badge-warn-text); border-color: var(--badge-warn-text); }
+ 
+        .resultado-ia {
+            margin-top: 10px;
+            padding: 12px;
+            background-color: var(--res-bg);
+            border-left: 3px solid var(--accent-cyan);
+            border-radius: 6px;
+            min-height: 40px;
+            white-space: pre-wrap;
+            line-height: 1.5;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            word-break: break-word;
+        }
+ 
+        .card-score {
+            margin-top: 14px;
+            padding: 12px;
+            background-color: var(--res-bg);
+            border: 1px solid var(--res-border);
+            border-radius: 8px;
+        }
+ 
+        .score-header { display: flex; justify-content: space-between; font-weight: 700; font-size: 12px; margin-bottom: 8px; }
+ 
+        .score-bar-bg {
+            width: 100%;
+            height: 10px;
+            background-color: var(--input-bg);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+ 
+        .score-bar-fill { height: 100%; width: 0%; transition: width 0.6s ease-in-out, background-color 0.4s; border-radius: 5px; }
+
+        /* Botão que expande os indicadores do score */
+        .btn-detalhes {
+            display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
+            margin-top: 8px; padding: 7px 10px; border-radius: 6px; cursor: pointer;
+            background: transparent; border: 1px dashed var(--card-border); color: var(--text-secondary);
+            font-size: 11px; font-weight: 600;
+        }
+        .btn-detalhes:hover { color: var(--accent-cyan); border-color: var(--accent-cyan); border-style: solid; }
+        .btn-detalhes-seta { font-size: 9px; transition: transform 0.28s cubic-bezier(.2, .7, .2, 1); }
+        .btn-detalhes[aria-expanded="true"] .btn-detalhes-seta { transform: rotate(180deg); }
+        .fatores[hidden] { display: none; }
+
+        /* Medidor circular da pontuação */
+        .medidor { position: relative; width: 100%; max-width: 230px; margin: 2px auto 8px; }
+        .medidor svg { display: block; width: 100%; height: auto; overflow: visible; }
+        .medidor-trilho { fill: none; stroke: rgba(148, 163, 184, 0.2); stroke-width: 16; stroke-linecap: round; }
+        /* Zonas de risco no trilho (0–30, 30–70, 70–100); a zona da nota atual fica mais forte */
+        .medidor-zona { fill: none; stroke-width: 16; stroke-linecap: butt; opacity: 0.22; transition: opacity 0.4s; }
+        .zona-low { stroke: #10b981; } .zona-medium { stroke: #f59e0b; } .zona-high { stroke: #ef4444; }
+        .medidor.low .zona-low, .medidor.medium .zona-medium, .medidor.high .zona-high { opacity: 0.45; }
+        .medidor-arco { fill: none; stroke: #94a3b8; stroke-width: 9; stroke-linecap: round; transition: stroke 0.4s;
+            filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.35)); }
+        .medidor-marca { stroke: var(--text-secondary); stroke-width: 2; stroke-linecap: round; opacity: 0.7; }
+        .medidor-rot { fill: var(--text-secondary); font-size: 9px; font-family: var(--font-mono); }
+        .medidor-centro { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; line-height: 1; }
+        #score-text { display: block; font-size: 38px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-secondary); transition: color 0.4s; }
+        .medidor-de { display: block; font-size: 10px; color: var(--text-secondary); margin-top: 3px; }
+        .medidor.low .medidor-arco { stroke: #10b981; }   .medidor.low #score-text { color: #10b981; }
+        .medidor.medium .medidor-arco { stroke: #f59e0b; } .medidor.medium #score-text { color: #f59e0b; }
+        .medidor.high .medidor-arco { stroke: #ef4444; }   .medidor.high #score-text { color: #ef4444; }
+ 
+        .score-status { font-size: 11px; font-weight: 700; text-align: center; padding: 5px; border-radius: 4px; }
+ 
+        .risk-low { color: #10b981; background-color: rgba(16, 185, 129, 0.1); }
+        .risk-medium { color: #f59e0b; background-color: rgba(245, 158, 11, 0.1); }
+        .risk-high { color: #ef4444; background-color: rgba(239, 68, 68, 0.1); }
+        .risk-none { color: var(--text-secondary); background-color: rgba(148, 163, 184, 0.1); }
+ 
+        .fatores { margin: 10px 0 0; padding-left: 18px; font-size: 11px; line-height: 1.5; color: var(--text-secondary); }
+        .fatores li strong { color: var(--text-primary); font-family: var(--font-mono); }
+        .fatores ul { margin: 2px 0 6px; padding-left: 16px; }
+ 
+        /* Veredito da IA: resposta inicial, logo abaixo do botão de gerar */
+        .card-veredito {
+            margin-top: 4px;
+            padding: 12px;
+            background-color: var(--res-bg);
+            border: 2px solid var(--accent-cyan);
+            border-radius: 8px;
+        }
+        .card-veredito[hidden] { display: none; }
+        .card-veredito.veredito-low { border-color: #10b981; }
+        .card-veredito.veredito-medium { border-color: #f59e0b; }
+        .card-veredito.veredito-high { border-color: #ef4444; }
+        /* Cor da resposta da IA (veredito e resposta completa):
+           clara no modo escuro, preta no modo claro */
+        .card-veredito .veredito-texto,
+        .card-veredito .resultado-ia { color: var(--text-primary); }
+        [data-theme="light"] .card-veredito .veredito-texto,
+        [data-theme="light"] .card-veredito .resultado-ia { color: #000000; }
+        .veredito-titulo {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .veredito-titulo span { font-weight: 400; font-size: 10px; color: var(--text-secondary); font-family: var(--font-mono); }
+        .veredito-texto { font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; margin-bottom: 10px; }
+
+        .actions-footer { display: flex; gap: 10px; margin-top: 12px; }
+        .btn-mostrar-ia { margin-top: 0; margin-bottom: 0 !important; }
+        .btn-mostrar-ia:disabled { opacity: 0.5; cursor: not-allowed; }
+        .resultado-ia[hidden] { display: none; }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid var(--card-border) !important;
+            color: var(--text-primary) !important;
+        }
+ 
+        dl.resumo { margin: 0; font-size: 11px; display: grid; grid-template-columns: 96px 1fr; gap: 5px 8px; }
+        dl.resumo dt { color: var(--text-secondary); font-weight: 700; }
+        dl.resumo dd { margin: 0; font-family: var(--font-mono); word-break: break-word; }
+ 
+        #btn-fechar-painel {
+            background-color: #ef4444 !important;
+            background: #ef4444 !important;
+            color: #ffffff !important;
+            border: 1px solid #dc2626 !important;
+            font-weight: bold !important;
+            cursor: pointer !important;
+        }
+        #btn-fechar-painel:hover { background-color: #dc2626 !important; }
+ 
+        /* Bandeira do país no card de IP */
+        .badge-bandeira { display: inline-flex; align-items: center; gap: 5px; }
+        .bandeira { width: 16px; height: 12px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,0.15); }
+
+        /* Botão da IA em contorno, para não competir com o botão principal */
+        button.action-btn.btn-contorno {
+            background: transparent; color: var(--accent-cyan);
+            border: 1.5px solid var(--accent-cyan);
+        }
+        button.action-btn.btn-contorno:hover:not(:disabled) { background: rgba(6, 182, 212, 0.1); filter: none; }
+        .btn-contorno .spinner { border-color: rgba(6, 182, 212, 0.3); border-top-color: var(--accent-cyan); }
+
+        /* Estado vazio dos módulos (no lugar de "Aguardando consulta...") */
+        .estado-vazio {
+            display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px;
+            border: 1px dashed var(--card-border); color: var(--text-secondary); font-size: 11px; line-height: 1.45;
+        }
+        .estado-vazio svg { flex: 0 0 28px; color: var(--accent-cyan); opacity: 0.8; }
+        .estado-vazio[hidden] { display: none; }
+        /* Caixa de resultado vazia: esconde a caixa e mostra o estado vazio logo abaixo */
+        textarea.resultado-campo:placeholder-shown { display: none; }
+        textarea.resultado-campo + .estado-vazio { display: none; }
+        textarea.resultado-campo:placeholder-shown + .estado-vazio { display: flex; }
+
+        /* Corpo recolhível dos cards Links e Caminho (botão "Mostrar ...") */
+        .corpo-expansivel { margin-top: 10px; }
+        .corpo-expansivel[hidden] { display: none; }
+        .card-header + .btn-detalhes { margin-top: 0; }
+
+        /* Links do e-mail: URL dissecada */
+        .link-item { padding: 10px; border-radius: 6px; background: var(--res-bg); border: 1px solid var(--res-border); margin-bottom: 8px; }
+        .link-item:last-child { margin-bottom: 0; }
+        .link-item.perigo { border-left: 3px solid var(--badge-fail-text); }
+        .url-dissecada { font-family: var(--font-mono); font-size: 11.5px; line-height: 1.55; word-break: break-all; }
+        .u-esquema { color: var(--text-secondary); opacity: 0.7; }
+        .u-credenciais { color: var(--text-secondary); text-decoration: line-through; text-decoration-thickness: 1.5px; opacity: 0.8; }
+        .u-host { color: var(--text-primary); }
+        .u-host b { font-weight: 800; }
+        .u-host.perigo { color: var(--badge-fail-text); }
+        .u-caminho { color: var(--text-secondary); opacity: 0.6; }
+        .url-legenda { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+        .etiqueta {
+            font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 10px; white-space: nowrap;
+            border: 1px solid var(--card-border); color: var(--text-secondary);
+        }
+        .etiqueta.disfarce { text-decoration: line-through; }
+        .etiqueta.destino { color: var(--text-primary); border-color: var(--text-secondary); }
+        .etiqueta.destino.perigo { color: var(--badge-fail-text); border-color: var(--badge-fail-text); background: var(--badge-fail-bg); }
+        .etiqueta.alerta { color: var(--badge-warn-text); border-color: var(--badge-warn-text); background: var(--badge-warn-bg); }
+        .link-textos { margin: 7px 0 0; font-size: 11px; color: var(--text-secondary); line-height: 1.45; }
+        .link-textos q { color: var(--text-primary); }
+
+        /* Caminho do e-mail (cabeçalhos Received) */
+        .rota { list-style: none; margin: 0; padding: 0; }
+        .rota li { position: relative; padding: 0 0 12px 22px; font-size: 11px; }
+        .rota li:last-child { padding-bottom: 0; }
+        .rota li::before {
+            content: ''; position: absolute; left: 3px; top: 3px; width: 9px; height: 9px; border-radius: 50%;
+            background: var(--bg-color); border: 2px solid var(--accent-cyan);
+        }
+        .rota li::after {
+            content: ''; position: absolute; left: 8px; top: 16px; bottom: 0; width: 2px;
+            background: linear-gradient(var(--accent-cyan), var(--card-border));
+        }
+        .rota li:last-child::after { display: none; }
+        .rota li.origem::before { border-color: var(--badge-warn-text); background: var(--badge-warn-text); }
+        .rota li.entrega::before { border-color: var(--badge-pass-text); background: var(--badge-pass-text); }
+        .rota-host { font-family: var(--font-mono); font-weight: 700; word-break: break-all; color: var(--text-primary); }
+        .rota-papel { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-left: 6px; color: var(--text-secondary); }
+        .rota-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 3px; color: var(--text-secondary); }
+        .rota-ip { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); }
+        .rota-aviso { margin-top: 3px; color: var(--badge-warn-text); }
+
+        /* -------- Relatório para PDF: invisível na tela, único conteúdo impresso -------- */
+        #relatorio-impressao { display: none; }
+
+        @media print {
+            @page { size: A4; margin: 14mm 14mm 16mm; }
+            body { background: #ffffff !important; color: #111827 !important; padding: 0 !important; }
+            body > *:not(#relatorio-impressao) { display: none !important; }
+            #relatorio-impressao { display: block !important; }
+        }
+
+        #relatorio-impressao {
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+            color: #111827;
+            font-size: 10.5pt;
+            line-height: 1.45;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .rel-cabecalho { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #0891b2; padding-bottom: 8px; margin-bottom: 14px; }
+        .rel-cabecalho h1 { font-size: 17pt; color: #0f172a; text-transform: none; margin: 0; }
+        .rel-cabecalho .rel-sub { font-size: 9pt; color: #475569; margin-top: 2px; }
+        .rel-cabecalho .rel-data { font-size: 9pt; color: #475569; text-align: right; }
+        .rel-resumo { display: flex; gap: 14px; margin-bottom: 14px; break-inside: avoid; }
+        .rel-nota { flex: 0 0 120px; border-radius: 10px; color: #ffffff; text-align: center; padding: 12px 8px; }
+        .rel-nota .rel-num { font-size: 30pt; font-weight: 800; line-height: 1; }
+        .rel-nota .rel-de { font-size: 9pt; opacity: 0.9; }
+        .rel-nota .rel-nivel { font-size: 9pt; font-weight: 700; margin-top: 6px; text-transform: uppercase; }
+        .rel-nota.low { background: #059669; } .rel-nota.medium { background: #d97706; }
+        .rel-nota.high { background: #dc2626; } .rel-nota.none { background: #64748b; }
+        .rel-veredito { flex: 1; border: 2px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; }
+        .rel-veredito.low { border-color: #059669; } .rel-veredito.medium { border-color: #d97706; } .rel-veredito.high { border-color: #dc2626; }
+        .rel-veredito h3 { margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; color: #475569; }
+        .rel-veredito p { margin: 0; white-space: pre-wrap; }
+        .rel-veredito .rel-fonte { margin-top: 6px; font-size: 8pt; color: #64748b; }
+        #relatorio-impressao h2 { font-size: 11pt; color: #0f172a; text-transform: uppercase; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 16px 0 8px; break-after: avoid; }
+        .rel-tabela { width: 100%; border-collapse: collapse; font-size: 9.5pt; break-inside: avoid; }
+        .rel-tabela th, .rel-tabela td { border: 1px solid #e2e8f0; padding: 4px 6px; text-align: left; vertical-align: top; }
+        .rel-tabela th { background: #f1f5f9; color: #334155; font-weight: 700; }
+        .rel-tabela td.num { text-align: right; white-space: nowrap; font-family: Consolas, monospace; }
+        .rel-tabela tr.total td { font-weight: 700; background: #f8fafc; }
+        .rel-dados { display: grid; grid-template-columns: 120px 1fr; gap: 3px 10px; font-size: 9.5pt; }
+        .rel-dados dt { font-weight: 700; color: #475569; }
+        .rel-dados dd { margin: 0; word-break: break-word; }
+        .rel-motivos { margin: 2px 0 0; padding-left: 14px; color: #475569; font-size: 9pt; }
+        .rel-mono { font-family: Consolas, monospace; font-size: 8.5pt; word-break: break-all; }
+        .rel-parecer { white-space: pre-wrap; font-size: 9.5pt; border-left: 3px solid #0891b2; padding: 6px 10px; background: #f8fafc; }
+        .rel-quebra { break-before: page; }
+        .rel-rodape { margin-top: 18px; padding-top: 6px; border-top: 1px solid #cbd5e1; font-size: 8pt; color: #64748b; }
+    </style>
+</head>
+<body>
+ 
+    <!-- CABEÇALHO SUPERIOR -->
+    <div class="header-top">
+        <h1 class="header-title">🛡️ TCC B</h1>
+        <div style="display: flex; gap: 6px; align-items: center;">
+            <button id="btn-limpar-tudo" class="theme-toggle-btn" style="border-color: rgba(239, 68, 68, 0.4); color: #ef4444;">🧹 Limpar</button>
+            <button id="btn-ajuda" class="theme-toggle-btn" title="Como usar" aria-label="Mostrar ajuda: como capturar um e-mail" aria-controls="card-ajuda" aria-pressed="false">❔</button>
+            <button id="btn-opcoes" class="theme-toggle-btn" title="Opções: chaves de API e modelo" aria-label="Abrir opções">⚙️</button>
+            <button id="btn-toggle-theme" class="theme-toggle-btn" title="Mudar para o modo claro" aria-label="Mudar para o modo claro">☀️</button>
+            <button id="btn-fechar-painel" class="theme-toggle-btn" aria-label="Fechar painel">✕</button>
+        </div>
+    </div>
+ 
+    <!-- BOTÃO MASTER AUTOMÁTICO -->
+    <button id="btn-executar-tudo" class="btn-auto-master">
+        <div class="spinner" id="spin-master"></div>
+        <span class="icone-raio" aria-hidden="true">⚡</span>
+        <span class="btn-text">Executar Análise Completa em 1 Clique</span>
+    </button>
+ 
+    <!-- AJUDA / TELA INICIAL: aparece enquanto nenhum e-mail foi carregado e pelo botão ❔ -->
+    <div class="card card-ajuda" id="card-ajuda">
+        <div class="card-header">
+            <h2>Como analisar um e-mail</h2>
+            <button id="btn-fechar-ajuda" class="mini-btn" type="button" aria-label="Fechar ajuda" style="padding: 2px 8px;">✕</button>
+        </div>
+        <div class="ajuda-topo">
+            <svg width="64" height="56" viewBox="0 0 64 56" aria-hidden="true">
+                <rect class="ajuda-envelope" x="2" y="10" width="44" height="32" rx="4" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+                <path class="ajuda-envelope" d="M3 12 L24 29 L45 12" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linejoin="round"/>
+                <g class="ajuda-escudo">
+                    <path d="M46 22 L60 27 V37 C60 45 54 50 46 53 C38 50 32 45 32 37 V27 Z" fill="#06b6d4" stroke="#0e7490" stroke-width="1.5"/>
+                    <path class="ajuda-check" d="M40 37 L44.5 41.5 L52 33" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+            </svg>
+            <p>A extensão lê o <strong>código-fonte</strong> do e-mail (cabeçalhos e links), sem abrir links nem anexos. Abra o original da mensagem e o painel carrega os dados sozinho.</p>
+        </div>
+        <button id="btn-ajuda-passos" class="btn-detalhes" type="button" aria-expanded="false" aria-controls="ajuda-passos">
+            <span class="btn-detalhes-seta" aria-hidden="true">▼</span>
+            <span id="btn-ajuda-passos-texto">Mostrar mais: passo a passo</span>
+        </button>
+        <div id="ajuda-passos" hidden>
+            <div class="ajuda-passos">
+                <h3>📧 Gmail</h3>
+                <ol>
+                    <li>Abra o e-mail suspeito.</li>
+                    <li>Clique em <kbd>⋮</kbd> (Mais), ao lado de Responder.</li>
+                    <li>Escolha <kbd>Mostrar original</kbd>: a nova aba abre com o painel já preenchido.</li>
+                </ol>
+            </div>
+            <div class="ajuda-passos">
+                <h3>📨 Outlook</h3>
+                <ol>
+                    <li>Abra o e-mail suspeito.</li>
+                    <li>Clique em <kbd>…</kbd> (Mais ações) › <kbd>Exibir</kbd> › <kbd>Exibir detalhes da mensagem</kbd>.</li>
+                    <li>Com a janela de detalhes aberta, o painel carrega os dados.</li>
+                </ol>
+            </div>
+            <div class="ajuda-passos">
+                <h3>🧪 Sem um e-mail à mão</h3>
+                <ol>
+                    <li>Use a <strong>Base de teste</strong> no fim do painel para carregar amostras reais de phishing.</li>
+                    <li>Depois clique em <kbd>⚡ Executar Análise Completa</kbd>.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESUMO DO E-MAIL -->
+    <div class="card" id="card-resumo" style="display: none;">
+        <div class="card-header"><h2>E-mail em análise</h2></div>
+        <dl class="resumo">
+            <dt>Assunto</dt><dd id="resumo-assunto">-</dd>
+            <dt>De</dt><dd id="resumo-de">-</dd>
+            <dt>Return-Path</dt><dd id="resumo-returnpath">-</dd>
+            <dt>Reply-To</dt><dd id="resumo-replyto">-</dd>
+            <dt>Anexos</dt><dd id="resumo-anexos">-</dd>
+            <dt>Cabeçalhos</dt><dd id="resumo-auth">-</dd>
+            <dt>IP (remetente)</dt><dd id="resumo-ip">-</dd>
+        </dl>
+    </div>
+ 
+    <!-- MÓDULO 5: IA & SCORE -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Relatório por IA</h2>
+        </div>
+ 
+ 
+        <button id="btn-gerar-ia" class="action-btn btn-contorno">
+            <div class="spinner" id="spin-ia"></div>
+            <span class="btn-text">Gerar Análise Completa</span>
+        </button>
+
+        <!-- VEREDITO DA IA (resposta inicial) + resposta completa sob demanda -->
+        <div id="card-veredito" class="card-veredito" hidden>
+            <div class="veredito-titulo">
+                <span style="font-size: 12px; font-weight: 700; color: var(--text-primary); font-family: inherit;">🧠 Parecer Final</span>
+                <span id="veredito-fonte"></span>
+            </div>
+            <div id="veredito-texto" class="veredito-texto" aria-live="polite"></div>
+            <button id="btn-mostrar-ia" class="action-btn btn-secondary btn-mostrar-ia" aria-expanded="false" aria-controls="resultado-ia" disabled>
+                <span class="seta-ia" aria-hidden="true">▼</span>
+                <span class="btn-text">Ver resposta completa da IA</span>
+            </button>
+            <div id="resultado-ia" class="resultado-ia" hidden>O parecer consolidado do analista virtual aparecerá aqui...</div>
+        </div>
+ 
+ 
+        <div id="card-score" class="card-score" style="display: none;">
+            <div class="score-header">
+                <span>PONTUAÇÃO DE AMEAÇA</span>
+            </div>
+            <!-- Medidor circular: arco de 0 a 100, com marcas nos limites de risco (30 e 70) -->
+            <div id="medidor" class="medidor none" role="img" aria-label="Pontuação de ameaça">
+                <svg viewBox="0 0 200 112" aria-hidden="true">
+                    <path class="medidor-trilho" d="M20 100 A80 80 0 0 1 180 100"/>
+                    <path class="medidor-zona zona-low" d="M20 100 A80 80 0 0 1 180 100" pathLength="100" stroke-dasharray="30 100"/>
+                    <path class="medidor-zona zona-medium" d="M20 100 A80 80 0 0 1 180 100" pathLength="100" stroke-dasharray="0 30 40 100"/>
+                    <path class="medidor-zona zona-high" d="M20 100 A80 80 0 0 1 180 100" pathLength="100" stroke-dasharray="0 70 30 100"/>
+                    <path id="medidor-arco" class="medidor-arco" d="M20 100 A80 80 0 0 1 180 100" pathLength="100" stroke-dasharray="0 100"/>
+                    <line class="medidor-marca" x1="60" y1="45" x2="45.9" y2="25.6"/>
+                    <line class="medidor-marca" x1="140" y1="45" x2="154.1" y2="25.6"/>
+                    <text class="medidor-rot" x="38" y="21" text-anchor="middle">30</text>
+                    <text class="medidor-rot" x="162" y="21" text-anchor="middle">70</text>
+                    <text class="medidor-rot" x="20" y="111" text-anchor="middle">0</text>
+                    <text class="medidor-rot" x="180" y="111" text-anchor="middle">100</text>
+                </svg>
+                <div class="medidor-centro">
+                    <span id="score-text">0</span>
+                    <span class="medidor-de">de 100</span>
+                </div>
+            </div>
+            <div id="score-status" class="score-status">Calculando...</div>
+            <button id="btn-detalhes-score" class="btn-detalhes" type="button" aria-expanded="false" aria-controls="score-fatores">
+                <span class="btn-detalhes-seta" aria-hidden="true">▼</span>
+                <span id="btn-detalhes-texto">Ver detalhes da pontuação</span>
+            </button>
+            <ul id="score-fatores" class="fatores" hidden></ul>
+        </div>
+ 
+        <div class="actions-footer">
+            <button id="btn-export-pdf" class="action-btn btn-secondary">📄 Exportar PDF</button>
+            <button id="btn-export-json" class="action-btn btn-secondary">💾 Exportar JSON</button>
+        </div>
+
+        <!-- Seleção dos componentes que entram no score (ablação) -->
+        <details class="selecao-score">
+            <summary>⚙️ Componentes do score <span id="resumo-selecao">todos os componentes ativos</span></summary>
+            <p class="nota" style="margin: 8px 0 0;">
+                Em URLs e Anexos, desmarcar um componente passa a parte dele para o outro (ex.: só certificado = 40 pts).
+                Em SPF, DKIM e DMARC, desmarcar um componente tira só aquele resultado.
+                Desmarcar todos os componentes de um módulo remove o módulo inteiro.
+                As consultas continuam sendo feitas; muda apenas o cálculo.
+                O score é recalculado na hora; o parecer da IA só muda ao gerar a análise de novo.
+            </p>
+            <div id="lista-componentes"></div>
+            <fieldset>
+                <legend>Peso de um módulo removido</legend>
+                <label class="check"><input type="radio" name="modo-remocao" value="redistribuir"> Redistribuir entre os demais módulos</label>
+                <label class="check"><input type="radio" name="modo-remocao" value="zerar"> Manter o peso e zerar a contribuição (contribuição pura)</label>
+            </fieldset>
+            <button id="btn-marcar-todos" class="mini-btn" type="button">Marcar todos</button>
+        </details>
+ 
+    </div>
+ 
+    <!-- MÓDULO 4: GOOGLE SAFE BROWSING & CERTIFICADO -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Lista do Google e certificado <span class="nw">(<span data-termo="gsb:GSB"></span></span> &amp; <span class="nw"><span data-termo="crtsh:crt.sh"></span>)</span></h2>
+            <div id="badges-safebrowsing" class="badge-container"></div>
+        </div>
+        <button id="btn-verificar-safebrowsing" class="action-btn">
+            <div class="spinner" id="spin-safebrowsing"></div>
+            <span class="btn-text">Verificar Safe Browsing & crt.sh</span>
+        </button>
+ 
+        <div id="vazio-sb" class="estado-vazio"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke-dasharray="3 2.5"/><path d="M15.5 15.5L20 20"/></svg><span>Ainda não consultado. Clique no botão acima ou em ⚡ Executar Análise Completa.</span></div>
+        <div id="status-safebrowsing" class="status-box"></div>
+ 
+        <div class="resultado-campo" id="cert-card" style="display: none; padding: 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--res-border);">
+            <div style="font-weight: bold; margin-bottom: 6px; color: var(--accent-cyan); border-bottom: 1px solid var(--res-border); padding-bottom: 4px;">
+                🔒 Detalhes do Certificado
+            </div>
+            <div style="margin-bottom: 4px;"><span style="color: var(--text-secondary); font-weight: bold;">Host consultado:</span> <span id="cert-host">-</span></div>
+            <div style="margin-bottom: 4px;"><span style="color: var(--text-secondary); font-weight: bold;">Fonte:</span> <span id="cert-fonte">-</span></div>
+            <div style="margin-bottom: 4px;"><span style="color: var(--text-secondary); font-weight: bold;">CN (Common Name):</span> <span id="cert-cn">-</span></div>
+            <div style="margin-bottom: 4px;"><span style="color: var(--text-secondary); font-weight: bold;">Emissor (Issuer):</span> <span id="cert-issuer">-</span></div>
+            <div style="margin-bottom: 4px;"><span style="color: var(--text-secondary); font-weight: bold;">Validade (Início):</span> <span id="cert-start">-</span></div>
+            <div style="margin-bottom: 4px;"><span style="color: var(--text-secondary); font-weight: bold;">Validade (Fim):</span> <span id="cert-end">-</span></div>
+            <div><span style="color: var(--text-secondary); font-weight: bold;">Status do Certificado:</span> <span id="cert-status">-</span></div>
+        </div>
+    </div>
+ 
+    <!-- LINKS DO E-MAIL: URL dissecada (análise local, sem abrir os links) -->
+    <div class="card" id="card-links" style="display: none;">
+        <div class="card-header">
+            <h2>Links do e-mail</h2>
+            <div id="badges-links-locais" class="badge-container"></div>
+        </div>
+        <button id="btn-expandir-links" class="btn-detalhes" type="button" aria-expanded="false" aria-controls="corpo-links">
+            <span class="btn-detalhes-seta" aria-hidden="true">▼</span>
+            <span class="btn-detalhes-rotulo">Mostrar links</span>
+        </button>
+        <div id="corpo-links" class="corpo-expansivel" hidden>
+            <div id="lista-links"></div>
+        </div>
+    </div>
+
+    <!-- MÓDULO 2: DNS -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Autenticação <span class="nw">(<span data-termo="spf:SPF"></span>,</span> <span data-termo="dkim:DKIM"></span> &amp; <span class="nw"><span data-termo="dmarc:DMARC"></span>)</span></h2>
+            <div id="badges-dns" class="badge-container"></div>
+        </div>
+        <textarea id="input-dns" placeholder="Domínio do remetente..."></textarea>
+        <button id="btn-verificar-dns" class="action-btn">
+            <div class="spinner" id="spin-dns"></div>
+            <span class="btn-text">Ler SPF, DKIM & DMARC dos cabeçalhos</span>
+        </button>
+        <textarea id="res-dns" class="resultado-campo" readonly placeholder=" "></textarea>
+        <div class="estado-vazio"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke-dasharray="3 2.5"/><path d="M15.5 15.5L20 20"/></svg><span>Ainda não consultado. Os resultados de SPF, DKIM e DMARC aparecem aqui.</span></div>
+    </div>
+ 
+    <!-- CAMINHO DO E-MAIL: cabeçalhos Received -->
+    <div class="card" id="card-rota" style="display: none;">
+        <div class="card-header">
+            <h2>Caminho do e-mail</h2>
+            <div id="badges-rota" class="badge-container"></div>
+        </div>
+        <button id="btn-expandir-rota" class="btn-detalhes" type="button" aria-expanded="false" aria-controls="corpo-rota">
+            <span class="btn-detalhes-seta" aria-hidden="true">▼</span>
+            <span class="btn-detalhes-rotulo">Mostrar caminho</span>
+        </button>
+        <div id="corpo-rota" class="corpo-expansivel" hidden>
+            <p class="nota">Servidores por onde a mensagem passou, do remetente até a sua caixa (cabeçalhos <code>Received</code>).</p>
+            <ol id="rota-lista" class="rota"></ol>
+        </div>
+    </div>
+
+    <!-- MÓDULO 3: IP -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Geolocalização IP <span class="nw">(<span data-termo="geoip:GeoIP"></span>)</span></h2>
+            <div id="badges-ip" class="badge-container"></div>
+        </div>
+        <textarea id="input-ips" placeholder="IP de origem..."></textarea>
+        <button id="btn-verificar-ip" class="action-btn">
+            <div class="spinner" id="spin-ip"></div>
+            <span class="btn-text">Consultar Geolocalização</span>
+        </button>
+        <textarea id="res-ip" class="resultado-campo" readonly placeholder=" "></textarea>
+        <div class="estado-vazio"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke-dasharray="3 2.5"/><path d="M15.5 15.5L20 20"/></svg><span>Ainda não consultado. País, cidade e provedor do servidor de origem aparecem aqui.</span></div>
+    </div>
+ 
+    <!-- BASE DE TESTE: PHISHING POT -->
+    <div class="card card-teste">
+        <div class="card-header">
+            <h2>🧪 Base de teste · Phishing Pot</h2>
+            <div id="badges-teste" class="badge-container"></div>
+        </div>
+        <p class="nota">
+            Amostras reais de phishing (.eml) do repositório
+            <a href="https://github.com/rf-peixoto/phishing_pot/tree/main/email" target="_blank" rel="noopener noreferrer">rf-peixoto/phishing_pot</a>.
+            O conteúdo é lido como texto: links e anexos nunca são abertos.
+        </p>
+        <button id="btn-conectar-base" class="action-btn">
+            <div class="spinner" id="spin-base"></div>
+            <span class="btn-text">Conectar à base de teste</span>
+        </button>
+ 
+        <div id="controles-base" style="display: none;">
+            <div class="linha">
+                <button id="btn-amostra-anterior" class="mini-btn" title="Amostra anterior" aria-label="Amostra anterior">◀</button>
+                <input id="input-amostra" type="text" placeholder="Número ou nome (ex.: 25 ou sample-25.eml)" aria-label="Amostra">
+                <button id="btn-amostra-proxima" class="mini-btn" title="Próxima amostra" aria-label="Próxima amostra">▶</button>
+            </div>
+            <div class="linha">
+                <button id="btn-carregar-amostra" class="action-btn">
+                    <div class="spinner" id="spin-amostra"></div>
+                    <span class="btn-text">Carregar amostra</span>
+                </button>
+                <button id="btn-amostra-aleatoria" class="action-btn">
+                    <span class="btn-text">Amostra aleatória</span>
+                </button>
+            </div>
+            <label class="check">
+                <input type="checkbox" id="chk-auto-analisar" checked>
+                Executar a análise completa ao carregar
+            </label>
+        </div>
+        <div id="info-amostra" class="nota" style="margin: 0;"></div>
+    </div>
+ 
+    <div id="balao" role="tooltip" hidden></div>
+    <div id="toast" role="status" hidden></div>
+
+    <!-- Preenchido na hora de exportar o PDF (ver montarRelatorioImpressao em window.js) -->
+    <div id="relatorio-impressao" aria-hidden="true"></div>
+
+    <script src="config.js"></script>
+    <script src="parser.js"></script>
+    <script src="window.js"></script>
+</body>
+</html>
+ 
