@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Se você usar este software, cite-o conforme abaixo."
+title: "Extensão para Navegadores para Identificação de E-mails Maliciosos (Phishing)"
+type: software
+authors:
+  - family-names: "Aguilera"
+    given-names: "Victor"
+repository-code: "https://github.com/victoraguilera96/Extensao_TCC_B"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-21"
+keywords:
+  - phishing
+  - extensão de navegador
+  - SPF
+  - DKIM
+  - DMARC
