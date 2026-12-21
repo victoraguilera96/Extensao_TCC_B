@@ -8,6 +8,12 @@ const CONFIG = {
   ABUSEIPDB_KEY: '',
   GEMINI_MODELO: 'gemini-3.5-flash-lite',
 
+  // Modo agente (Google Managed Agents / Interactions API): o Gemini usa os módulos
+  // de análise como ferramentas e decide o que consultar antes de escrever o parecer.
+  USAR_AGENTE: false,
+  AGENTE_ID: 'antigravity-preview-09-2026',
+  AGENTE_MODELO: '', // vazio = modelo padrão do agente
+
   // Certificado: obtido do crt.sh (Certificate Transparency), sem chave.
   // Idade do domínio: RDAP via rdap.org (sem chave).
 

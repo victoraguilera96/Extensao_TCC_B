@@ -14,6 +14,94 @@
   // -------------------------------------------------------------
   // Painel lateral
   // -------------------------------------------------------------
+  // Largura ajustável: arrasta-se a borda esquerda; a largura fica salva.
+  const LARGURA_PADRAO = 410;
+  const LARGURA_MIN = 360;
+  const LARGURA_MAX = 1100;
+  const MARGEM_EMAIL = 320; // espaço mínimo que sobra para a lista/corpo do e-mail
+  let larguraPainel = LARGURA_PADRAO;
+
+  function limitarLargura(l) {
+    const maxTela = Math.max(LARGURA_MIN, window.innerWidth - MARGEM_EMAIL);
+    return Math.round(Math.min(Math.max(l, LARGURA_MIN), LARGURA_MAX, maxTela));
+  }
+
+  function aplicarLargura(l) {
+    larguraPainel = limitarLargura(l);
+    if (!painel) return;
+    painel.style.setProperty('width', larguraPainel + 'px', 'important');
+    if (!painelAberto()) painel.style.setProperty('right', -(larguraPainel + 20) + 'px', 'important');
+  }
+
+  function salvarLargura() {
+    try { api.storage.local.set({ larguraPainel }); } catch (e) { /* extensão recarregada */ }
+  }
+
+  try {
+    api.storage.local.get('larguraPainel', (r) => {
+      if (r && typeof r.larguraPainel === 'number') aplicarLargura(r.larguraPainel);
+    });
+  } catch (e) { /* sem storage: fica a largura padrão */ }
+
+  window.addEventListener('resize', () => aplicarLargura(larguraPainel));
+
+  function criarAlca() {
+    const alca = document.createElement('div');
+    alca.id = 'painel-soc-alca';
+    alca.title = 'Arraste para ajustar a largura (duplo clique volta ao padrão)';
+    alca.setAttribute('role', 'separator');
+    alca.setAttribute('aria-orientation', 'vertical');
+    alca.setAttribute('aria-label', 'Largura do painel');
+    alca.tabIndex = 0;
+    alca.style.cssText = `
+      position: absolute !important; top: 0 !important; left: -4px !important;
+      width: 8px !important; height: 100% !important; cursor: ew-resize !important;
+      z-index: 2 !important; background: transparent !important; transition: background 0.15s !important;
+    `;
+    let arrastando = false;
+    const realcar = (on) => alca.style.setProperty('background', on ? 'rgba(6,182,212,0.45)' : 'transparent', 'important');
+    alca.addEventListener('mouseenter', () => realcar(true));
+    alca.addEventListener('mouseleave', () => { if (!arrastando) realcar(false); });
+    alca.addEventListener('focus', () => realcar(true));
+    alca.addEventListener('blur', () => realcar(false));
+
+    alca.addEventListener('pointerdown', (ev) => {
+      if (ev.button !== 0) return;
+      ev.preventDefault();
+      arrastando = true;
+      alca.setPointerCapture(ev.pointerId);
+      // Durante o arraste o iframe não pode "engolir" o mouse, e a animação atrapalha.
+      iframe.style.pointerEvents = 'none';
+      painel.style.setProperty('transition', 'none', 'important');
+      document.documentElement.style.cursor = 'ew-resize';
+      realcar(true);
+    });
+    alca.addEventListener('pointermove', (ev) => {
+      if (arrastando) aplicarLargura(window.innerWidth - ev.clientX);
+    });
+    const terminar = () => {
+      if (!arrastando) return;
+      arrastando = false;
+      iframe.style.pointerEvents = '';
+      painel.style.setProperty('transition', 'right 0.35s ease-in-out', 'important');
+      document.documentElement.style.cursor = '';
+      realcar(false);
+      salvarLargura();
+    };
+    alca.addEventListener('pointerup', terminar);
+    alca.addEventListener('pointercancel', terminar);
+    alca.addEventListener('dblclick', () => { aplicarLargura(LARGURA_PADRAO); salvarLargura(); });
+    alca.addEventListener('keydown', (ev) => {
+      const passo = ev.shiftKey ? 80 : 20;
+      if (ev.key === 'ArrowLeft') aplicarLargura(larguraPainel + passo);
+      else if (ev.key === 'ArrowRight') aplicarLargura(larguraPainel - passo);
+      else return;
+      ev.preventDefault();
+      salvarLargura();
+    });
+    return alca;
+  }
+
   function criarPainel() {
     if (painel) return;
 
@@ -22,8 +110,8 @@
     painel.style.cssText = `
       position: fixed !important;
       top: 0 !important;
-      right: -430px !important;
-      width: 410px !important;
+      right: ${-(larguraPainel + 20)}px !important;
+      width: ${larguraPainel}px !important;
       height: 100vh !important;
       background-color: #0f172a !important;
       z-index: 2147483647 !important;
@@ -39,6 +127,7 @@
     iframe.style.cssText = 'width:100%;height:100%;border:none;background:transparent;';
 
     painel.appendChild(iframe);
+    painel.appendChild(criarAlca());
     document.body.appendChild(painel);
   }
 
@@ -50,7 +139,7 @@
   }
 
   function fecharPainel() {
-    if (painel) painel.style.setProperty('right', '-430px', 'important');
+    if (painel) painel.style.setProperty('right', -(larguraPainel + 20) + 'px', 'important');
   }
 
   function alternarPainel() {

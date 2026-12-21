@@ -6,6 +6,7 @@ const api = typeof browser !== 'undefined' ? browser : chrome;
 const CHAVE_CONFIG = 'configuracoes';
 const $ = (id) => document.getElementById(id);
 const MODELO_PADRAO = (typeof CONFIG !== 'undefined' && CONFIG.GEMINI_MODELO) || 'gemini-3.5-flash-lite';
+const AGENTE_PADRAO = (typeof CONFIG !== 'undefined' && CONFIG.AGENTE_ID) || 'antigravity-preview-09-2026';
 
 function status(texto, tipo) {
     const el = $('status');
@@ -54,7 +55,10 @@ function lerCampos() {
         safeBrowsingKey: limpar($('sb-chave').value),
         geminiKey: limpar($('gemini-chave').value),
         abuseipdbKey: limpar($('abuse-chave').value),
-        geminiModelo: limpar($('gemini-modelo').value).replace(/^models\//, '')
+        geminiModelo: limpar($('gemini-modelo').value).replace(/^models\//, ''),
+        usarAgente: $('agente-usar').checked,
+        agenteId: limpar($('agente-id').value),
+        agenteModelo: limpar($('agente-modelo').value).replace(/^models\//, '')
     };
 }
 
@@ -66,6 +70,9 @@ async function carregar() {
         $('gemini-chave').value = c.geminiKey || '';
         $('abuse-chave').value = c.abuseipdbKey || '';
         $('gemini-modelo').value = c.geminiModelo || MODELO_PADRAO;
+        $('agente-usar').checked = typeof c.usarAgente === 'boolean' ? c.usarAgente : !!(typeof CONFIG !== 'undefined' && CONFIG.USAR_AGENTE);
+        $('agente-id').value = c.agenteId || AGENTE_PADRAO;
+        $('agente-modelo').value = c.agenteModelo || '';
         if (!c.safeBrowsingKey || !c.geminiKey) {
             status('Preencha as chaves que faltam e clique em Salvar. Sem chave, o módulo correspondente fica sem consulta.', 'aviso');
         }
@@ -80,6 +87,11 @@ async function salvar() {
     if (!c.geminiModelo) c.geminiModelo = MODELO_PADRAO;
     if (!modeloValido(c.geminiModelo)) {
         status('Nome de modelo inválido. Use só letras, números, ponto e hífen (ex.: gemini-3.5-flash-lite).', 'erro');
+        return;
+    }
+    if (!c.agenteId) c.agenteId = AGENTE_PADRAO;
+    if (!modeloValido(c.agenteId) || (c.agenteModelo && !modeloValido(c.agenteModelo))) {
+        status('Nome de agente ou de modelo do agente inválido. Use só letras, números, ponto e hífen.', 'erro');
         return;
     }
     try {
@@ -102,6 +114,9 @@ async function remover() {
         $('gemini-chave').value = '';
         $('abuse-chave').value = '';
         $('gemini-modelo').value = MODELO_PADRAO;
+        $('agente-usar').checked = false;
+        $('agente-id').value = AGENTE_PADRAO;
+        $('agente-modelo').value = '';
         resultado('sb-resultado', '');
         resultado('gemini-resultado', '');
         resultado('abuse-resultado', '');

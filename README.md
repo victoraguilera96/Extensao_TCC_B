@@ -21,6 +21,7 @@ Extensão de navegador que analisa e-mails abertos no **Gmail** e no **Outlook**
   | Anexos | Extensões de risco e extensões duplas (ex.: `fatura.pdf.exe`) | Análise local |
 - **Escore de risco ponderado** (0–100) com detalhamento por módulo.
 - **Parecer da IA** (Google Gemini) com veredito, evidências, pontos de atenção, recomendações e limitações. Se a IA estiver indisponível, um relatório local é gerado no lugar.
+- **Modo agente (opcional)**: com o Google Managed Agents (Interactions API, agente `antigravity-preview-09-2026`), o Gemini recebe os módulos de análise como ferramentas (*function calling*) e decide sozinho o que consultar, por exemplo o certificado e a idade do domínio de um link suspeito ou a reputação do IP de origem. A extensão executa cada consulta no próprio navegador e devolve o resultado ao agente, que escreve o parecer e lista as consultas feitas. O escore continua sendo calculado localmente. Ative em Opções > Google Gemini > Modo agente (código em `agente.js`). Se o agente falhar, o parecer simples é gerado no lugar.
 - **Ablação do escore**: componentes podem ser desligados individualmente para medir a contribuição de cada um, com modo *redistribuir* ou *zerar* o peso do módulo removido.
 - **Base de teste Phishing Pot**: carrega amostras `.eml` reais do repositório [rf-peixoto/phishing_pot](https://github.com/rf-peixoto/phishing_pot) por número, em sequência ou aleatoriamente, com opção de análise automática.
 - **Exportação** do relatório em JSON ou impressão em PDF.

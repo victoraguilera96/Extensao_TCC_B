@@ -19,6 +19,9 @@ function aplicarConfiguracoes(c) {
     CONFIG.GEMINI_API_KEY = c.geminiKey || CONFIG_PADRAO.GEMINI_API_KEY;
     CONFIG.GEMINI_MODELO = c.geminiModelo || CONFIG_PADRAO.GEMINI_MODELO;
     CONFIG.ABUSEIPDB_KEY = c.abuseipdbKey || CONFIG_PADRAO.ABUSEIPDB_KEY || '';
+    CONFIG.USAR_AGENTE = typeof c.usarAgente === 'boolean' ? c.usarAgente : !!CONFIG_PADRAO.USAR_AGENTE;
+    CONFIG.AGENTE_ID = c.agenteId || CONFIG_PADRAO.AGENTE_ID || 'antigravity-preview-09-2026';
+    CONFIG.AGENTE_MODELO = c.agenteModelo || CONFIG_PADRAO.AGENTE_MODELO || '';
 }
 
 async function carregarConfiguracoes() {
@@ -2440,7 +2443,8 @@ function mostrarVeredito(texto, modo, score) {
     if (!card) return;
     card.className = 'card-veredito' + (score && score.classe ? ' veredito-' + score.classe : '');
     $('veredito-texto').textContent = extrairVeredito(texto) || 'O modelo não retornou um veredito.';
-    $('veredito-fonte').textContent = modo === 'gemini' ? `Gemini · ${CONFIG.GEMINI_MODELO}` : 'relatório local (IA indisponível)';
+    $('veredito-fonte').textContent = modo === 'agente' ? `Agente · ${CONFIG.AGENTE_ID}`
+        : modo === 'gemini' ? `Gemini · ${CONFIG.GEMINI_MODELO}` : 'relatório local (IA indisponível)';
     card.hidden = false;
 }
  
@@ -2509,10 +2513,31 @@ async function executarAnaliseIA() {
         let cabecalho;
         let modo;
  
-        try {
+        let falhaAgente = '';
+        let consultasAgente;
+        if (CONFIG.USAR_AGENTE && typeof consultarAgente === 'function') {
+            try {
+                const progresso = (msg) => {
+                    if (painel) painel.textContent = msg;
+                    if ($('veredito-texto')) $('veredito-texto').textContent = msg;
+                };
+                const r = await consultarAgente(score, progresso);
+                texto = r.texto;
+                modo = 'agente';
+                consultasAgente = r.consultas;
+                cabecalho = `🧠 IA utilizada: Google Managed Agents (${CONFIG.AGENTE_ID})\n${formatarConsultasAgente(r.consultas)}`;
+            } catch (e) {
+                if (ehAbort(e)) return;
+                console.warn('Falha no agente, usando o parecer simples do Gemini:', e);
+                falhaAgente = mensagemHttp(e, 'Agente') || e.message || 'falha';
+            }
+        }
+
+        if (!texto) try {
             texto = await consultarGemini(score);
             modo = 'gemini';
-            cabecalho = `🧠 IA utilizada: Google Gemini (modelo ${CONFIG.GEMINI_MODELO})`;
+            cabecalho = `🧠 IA utilizada: Google Gemini (modelo ${CONFIG.GEMINI_MODELO})` +
+                (falhaAgente ? `\n⚠️ O agente falhou (${falhaAgente}); parecer gerado sem investigação extra.` : '');
         } catch (e) {
             // Cancelado pelo botão "Limpar": não gera relatório local sobre dados já apagados.
             if (ehAbort(e)) return;
@@ -2522,7 +2547,7 @@ async function executarAnaliseIA() {
             cabecalho = '🧠 Relatório local (IA indisponível)';
         }
  
-        estado.ia = { texto, modo };
+        estado.ia = { texto, modo, consultas: consultasAgente };
         mostrarVeredito(texto, modo, score);
         if (painel) {
             painel.textContent = `${cabecalho}\n--------------------------------------------------\n\n${texto}`;
@@ -2818,7 +2843,7 @@ async function executarTudo() {
             rodarPasso('ip', executarVerificacaoIP(), () => r().ip ? '✓' : ($('input-ips').value.trim() ? '⚠️' : '—'))
         ]);
         marcarPasso('ia', '⏳');
-        await rodarPasso('ia', executarAnaliseIA(), () => estado.ia.modo === 'gemini' ? '✓' : estado.ia.modo === 'local' ? '⚠️' : '—');
+        await rodarPasso('ia', executarAnaliseIA(), () => (estado.ia.modo === 'gemini' || estado.ia.modo === 'agente') ? '✓' : estado.ia.modo === 'local' ? '⚠️' : '—');
         // Deixa o checklist final visível por um instante antes de restaurar o botão.
         await esperar(1500);
     } catch (e) {
@@ -2883,7 +2908,8 @@ function montarRelatorioImpressao() {
 
     // Nota + veredito
     const veredito = estado.ia.texto ? extrairVeredito(estado.ia.texto) : 'A análise por IA não foi gerada.';
-    const fonteIA = estado.ia.modo === 'gemini' ? `Parecer gerado por Google Gemini (${CONFIG.GEMINI_MODELO})`
+    const fonteIA = estado.ia.modo === 'agente' ? `Parecer gerado pelo agente Google Managed Agents (${CONFIG.AGENTE_ID}). ${formatarConsultasAgente(estado.ia.consultas)}`
+        : estado.ia.modo === 'gemini' ? `Parecer gerado por Google Gemini (${CONFIG.GEMINI_MODELO})`
         : estado.ia.modo === 'local' ? 'Parecer gerado localmente (IA indisponível)' : '';
     raiz.append(el('div', { class: 'rel-resumo' }, [
         el('div', { class: 'rel-nota ' + classe }, [
@@ -3162,4 +3188,4 @@ document.addEventListener('DOMContentLoaded', () => {
     if (EM_IFRAME) window.parent.postMessage({ acao: 'PAINEL_PRONTO' }, '*');
     else $('btn-fechar-painel').title = 'Fechar janela';
 });
- 
+ 

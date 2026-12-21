@@ -104,6 +104,20 @@
             <div id="gemini-resultado" class="resultado-teste" aria-live="polite"></div>
             <p class="ajuda">"Testar e listar modelos" confere a chave e preenche as sugestões deste campo com os modelos disponíveis para ela.</p>
         </div>
+        <div class="campo">
+            <label for="agente-usar" style="display:flex;gap:8px;align-items:center;font-weight:600;">
+                <input id="agente-usar" type="checkbox" style="width:auto;margin:0;"> Modo agente (Google Managed Agents)
+            </label>
+            <p class="ajuda">O Gemini recebe os módulos de análise (URLScan, Safe Browsing, crt.sh, SPF/DKIM/DMARC, IP, AbuseIPDB, RDAP) como ferramentas e decide o que consultar antes de escrever o parecer. Usa a mesma chave acima, leva mais tempo (até alguns minutos) e consome mais tokens. Se o agente falhar, o parecer simples é gerado no lugar.</p>
+        </div>
+        <div class="campo">
+            <label for="agente-id">Agente</label>
+            <input id="agente-id" type="text" autocomplete="off" spellcheck="false" placeholder="antigravity-preview-09-2026">
+        </div>
+        <div class="campo">
+            <label for="agente-modelo">Modelo do agente (opcional)</label>
+            <input id="agente-modelo" type="text" autocomplete="off" spellcheck="false" placeholder="vazio = padrão do agente">
+        </div>
     </section>
 
     <section class="card">
