@@ -252,11 +252,94 @@
     return m ? m[1].toLowerCase() : '';
   }
 
-  function escolherIp(h, arTexto) {
+  // ---------------------------------------------------------------
+  // Authentication-Results: filtro pelo authserv-id (RFC 8601)
+  // ---------------------------------------------------------------
+  // Qualquer remetente pode escrever um Authentication-Results falso com "spf=pass". Só vale o
+  // cabeçalho gravado pelo servidor que recebeu a mensagem: o authserv-id (nome do servidor no
+  // início do valor) precisa ser do mesmo provedor do Received mais recente, que fica no topo
+  // e é escrito pelo receptor, fora do alcance do remetente.
+  const DOMINIOS_MICROSOFT = new Set([
+    'outlook.com', 'office365.com', 'microsoft.com', 'exchangelabs.com', 'hotmail.com', 'live.com'
+  ]);
+
+  function provedorDoHost(host) {
+    const org = dominioOrganizacional(String(host || '').toLowerCase());
+    if (DOMINIOS_MICROSOFT.has(org)) return 'microsoft';
+    return org === 'google.com' ? 'google' : org;
+  }
+
+  // Provedor do primeiro Received (de cima para baixo) com nome público no "by".
+  // Pula IPs e nomes internos (localhost, servidor.local), que não identificam o provedor.
+  function provedorReceptor(h) {
+    for (const r of obterTodos(h, 'received')) {
+      const por = ((r.replace(/\([^()]*\)/g, ' ').match(/(?:^|\s)by\s+([^\s;]+)/i) || [])[1] || '')
+        .toLowerCase().replace(/\.$/, '');
+      if (!dominioValido(por) || ipv4Valido(por)) continue;
+      if (/\.(local|localdomain|lan|internal|intranet|corp|home|arpa)$/.test(por)) continue;
+      return provedorDoHost(por);
+    }
+    return '';
+  }
+
+  // "mx.google.com; dkim=pass ..." → "mx.google.com". Vazio quando o valor já começa pelos resultados.
+  function lerAuthservId(valor) {
+    const inicio = valor.replace(/\([^()]*\)/g, ' ').split(';')[0].trim();
+    if (/^[a-z0-9-]+(?:\/\d+)?\s*=/i.test(inicio)) return '';
+    return inicio.split(/\s+/)[0].replace(/^"|"$/g, '').toLowerCase().replace(/\.$/, '');
+  }
+
+  const metodosDe = (valor) =>
+    [...valor.replace(/\([^()]*\)/g, ' ').matchAll(/(?:^|[;\s])(spf|dkim|dmarc|arc)=/gi)].map(m => m[1].toLowerCase());
+
+  function filtrarAuthResults(h) {
+    const receptor = provedorReceptor(h);
+    // O Outlook às vezes grava o valor inteiro como palavra codificada (=?utf-8?B?...?=).
+    const todos = obterTodos(h, 'authentication-results')
+      .map(v => { const valor = decodificarPalavrasMime(v); return { valor, id: lerAuthservId(valor) }; });
+
+    const confiaveis = todos.filter(({ id }) => {
+      // A Microsoft omite o authserv-id; sem ele, só vale se a própria Microsoft recebeu a mensagem.
+      if (!id) return receptor === 'microsoft';
+      // Sem Received utilizável (amostra com cabeçalhos cortados) não há com o que comparar.
+      return !receptor || provedorDoHost(id) === receptor;
+    });
+
+    // O receptor grava no topo, então vale o primeiro. Alguns provedores (ex.: Proton) gravam um
+    // cabeçalho por método: os seguintes, com o mesmo id, só acrescentam métodos ainda não vistos.
+    // Google e Microsoft usam um único cabeçalho, e neles nada é acrescentado.
+    const usados = confiaveis.slice(0, 1);
+    if (usados.length && receptor !== 'google' && receptor !== 'microsoft') {
+      const vistos = new Set(metodosDe(usados[0].valor));
+      for (const ar of confiaveis.slice(1)) {
+        const metodos = metodosDe(ar.valor);
+        if (ar.id !== usados[0].id || !metodos.length || metodos.some(m => vistos.has(m))) continue;
+        metodos.forEach(m => vistos.add(m));
+        usados.push(ar);
+      }
+    }
+
+    return {
+      receptor,
+      texto: usados.map(x => x.valor).join(' ; '),
+      servidor: usados.length ? (usados[0].id || 'Microsoft (sem authserv-id)') : '',
+      ignorados: todos.length - usados.length
+    };
+  }
+
+  // Received-SPF também pode ser forjado. O servidor aparece em "pass (google.com: domain of ...)"
+  // ou em "receiver=..."; vale o primeiro que for do provedor receptor.
+  function filtrarReceivedSpf(h, receptor) {
+    return obterTodos(h, 'received-spf').find(v => {
+      const host = (v.match(/^\s*[a-z]+\s*\(\s*([a-z0-9.-]+)\s*:/i) || v.match(/\breceiver=([a-z0-9.-]+)/i) || [])[1];
+      return !!host && (!receptor || provedorDoHost(host) === receptor);
+    }) || '';
+  }
+
+  function escolherIp(h, arTexto, rspf) {
     let m = arTexto.match(/smtp\.client-ip=([0-9.]+)/i) || arTexto.match(/sender IP is ([0-9.]+)/i);
     if (m && ipv4Publico(m[1])) return { ip: m[1], fonte: 'Authentication-Results' };
 
-    const rspf = obter(h, 'received-spf');
     m = rspf.match(/client-ip=([0-9.]+)/i) || rspf.match(/designates? ([0-9.]+) as/i);
     if (m && ipv4Publico(m[1])) return { ip: m[1], fonte: 'Received-SPF' };
 
@@ -501,7 +584,10 @@
 
     const de = decodificarPalavrasMime(obter(h, 'from'));
     const dominioDe = dominioDoEndereco(de);
-    const arTexto = obterTodos(h, 'authentication-results').join(' ; ');
+    // Só o que o servidor receptor gravou; cabeçalhos de outros servidores são ignorados.
+    const ar = filtrarAuthResults(h);
+    const arTexto = ar.texto;
+    const receivedSpf = filtrarReceivedSpf(h, ar.receptor);
     // Remove comentários entre parênteses (ex.: o resumo "arc=pass (i=1 spf=pass ...)"),
     // que descrevem saltos anteriores e não o resultado deste servidor.
     const arSemComentarios = arTexto.replace(/\([^()]*\)/g, ' ');
@@ -514,7 +600,7 @@
 
     // SPF / DKIM / DMARC conforme registrado pelo servidor receptor
     const spf = pegarMetodo(arSemComentarios, 'spf') ||
-      ((obter(h, 'received-spf').match(/^\s*(pass|fail|softfail|neutral|none|temperror|permerror)/i) || [])[1] || '').toLowerCase();
+      ((receivedSpf.match(/^\s*(pass|fail|softfail|neutral|none|temperror|permerror)/i) || [])[1] || '').toLowerCase();
     const dmarc = pegarMetodo(arSemComentarios, 'dmarc');
     const dmarcPolitica = ((arTexto.match(/dmarc=[a-z]+\s*\(\s*p=([a-z]+)/i) || [])[1] || '').toLowerCase();
 
@@ -539,7 +625,7 @@
     if (!dkimSelector) dkimSelector = (assinatura.match(/(?:^|;)\s*s=([^;\s]+)/) || [])[1] || '';
     if (!dkimDominio) dkimDominio = ((assinatura.match(/(?:^|;)\s*d=([^;\s]+)/) || [])[1] || '').toLowerCase();
 
-    const { ip, fonte: ipFonte } = escolherIp(h, arTexto);
+    const { ip, fonte: ipFonte } = escolherIp(h, arTexto, receivedSpf);
 
     const anexos = msg.folhas
       .filter(f => f.anexo && f.nome)
@@ -571,6 +657,8 @@
       dkimDominio,
       dmarcHeader: dmarc,
       dmarcPolitica,
+      authServidor: ar.servidor.slice(0, 120),
+      authIgnorados: ar.ignorados,
       anexos
     };
   }

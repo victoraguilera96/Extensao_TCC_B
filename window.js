@@ -267,6 +267,8 @@ function sanitizarDados(d) {
         dkimDominio: s(d.dkimDominio, 253),
         dmarcHeader: s(d.dmarcHeader, 20),
         dmarcPolitica: s(d.dmarcPolitica, 20),
+        authServidor: s(d.authServidor, 120),
+        authIgnorados: Number.isInteger(d.authIgnorados) && d.authIgnorados > 0 ? Math.min(d.authIgnorados, 99) : 0,
         anexos: (Array.isArray(d.anexos) ? d.anexos : []).slice(0, 20).map((a) => ({ nome: s(a && a.nome, 120), risco: !!(a && a.risco) })),
         // Esquemas perigosos: só como texto, para exibição (nunca abertos nem consultados).
         linksPerigosos: (Array.isArray(d.linksPerigosos) ? d.linksPerigosos : [])
@@ -291,6 +293,13 @@ function sanitizarTextosLinks(t, urls) {
     return saida;
 }
  
+// Quem verificou SPF/DKIM/DMARC (authserv-id) e quantos Authentication-Results ficaram de fora.
+function descreverAuthServidor(e) {
+    const n = e.authIgnorados || 0;
+    if (!e.authServidor) return n ? `nenhum cabeçalho confiável (${n} de outro servidor ${n > 1 ? 'ignorados' : 'ignorado'})` : '';
+    return e.authServidor + (n ? ` (${n} ${n > 1 ? 'outros cabeçalhos ignorados' : 'outro cabeçalho ignorado'})` : '');
+}
+
 // Substitui sempre os campos (inclusive por vazio) para não misturar dados de e-mails diferentes.
 function aplicarDados(dados) {
     resetarResultados();
@@ -308,7 +317,8 @@ function aplicarDados(dados) {
         ? dados.anexos.map((a) => a.nome + (a.risco ? ' ⚠️' : '')).join(', ')
         : 'nenhum';
     const rot = (v) => v || '—';
-    $('resumo-auth').textContent = `SPF ${rot(dados.spfHeader)} · DKIM ${rot(dados.dkimStatusHeader)} · DMARC ${rot(dados.dmarcHeader)}`;
+    $('resumo-auth').textContent = `SPF ${rot(dados.spfHeader)} · DKIM ${rot(dados.dkimStatusHeader)} · DMARC ${rot(dados.dmarcHeader)}`
+        + (descreverAuthServidor(dados) ? ` · verificado por: ${descreverAuthServidor(dados)}` : '');
     $('resumo-ip').textContent = dados.ip ? `${dados.ip} (${dados.ipFonte || 'origem desconhecida'})` : 'não identificado';
     renderizarLinks(dados);
     renderizarRota();
@@ -2251,6 +2261,7 @@ function contextoParaIA(score) {
             resultado_spf_cabecalho: l(e.spfHeader),
             resultado_dkim_cabecalho: l(e.dkimStatusHeader),
             resultado_dmarc_cabecalho: l(e.dmarcHeader),
+            servidor_que_verificou: descreverAuthServidor(e),
             anexos: (e.anexos || []).map((a) => ({ nome: l(a.nome, 80), extensao_de_risco: a.risco }))
         } : null,
         urls: links && links.itens ? links.itens.map((i) => ({
@@ -2941,6 +2952,7 @@ function montarRelatorioImpressao() {
         ['Reply-To', e.dominioReplyTo],
         ['Anexos', (e.anexos || []).length ? e.anexos.map((a) => a.nome).join(', ') : 'nenhum'],
         ['Autenticação', `SPF ${auth(e.spfHeader)} · DKIM ${auth(e.dkimStatusHeader)} · DMARC ${auth(e.dmarcHeader)}`],
+        ['Verificado por', descreverAuthServidor(e)],
         ['IP do remetente', ipNo]
     ]));
 
