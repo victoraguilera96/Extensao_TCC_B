@@ -2,8 +2,6 @@
 
 Extensão de navegador que analisa e-mails abertos no **Gmail** e no **Outlook** em busca de indícios de phishing. Ela extrai URLs, cabeçalhos de autenticação, IP de origem, consulta serviços externos (APIs) e calcula um **escore de risco de 0 a 100**, acompanhado de um parecer em linguagem natural gerado pelo **Google Gemini** (padrão: `gemini-3.5-flash-lite`).
 
-> ⚠️ Ferramenta acadêmica de apoio à análise. Um escore baixo **não garante** que a mensagem seja legítima.
-
 ---
 
 ## Funcionalidades
