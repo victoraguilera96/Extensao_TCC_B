@@ -69,7 +69,7 @@ let abortGeral = new AbortController();
 const estado = {
     email: null,   // dados extraídos do e-mail (parser)
     amostra: null, // arquivo da base de teste, quando houver
-    res: { links: null, sb: null, ssl: null, rdap: null, dns: null, ip: null, abuse: null },
+    res: { links: null, gsb: null, ssl: null, rdap: null, dns: null, ip: null, abuse: null },
     ia: { texto: '', modo: '' },
     score: null
 };
@@ -1610,9 +1610,9 @@ function atualizarBadgesSbSsl() {
     const itens = [];
     const { sb, ssl } = estado.res;
     if (sb) {
-        if (sb.erro) itens.push({ texto: 'SB: ERRO', tipo: 'warn' });
-        else if (sb.ameacas.length) itens.push({ texto: 'SB: LISTADO', tipo: 'fail' });
-        else itens.push({ texto: 'SB: NÃO LISTADO', tipo: 'pass' });
+        if (sb.erro) itens.push({ texto: 'GSB: ERRO', tipo: 'warn' });
+        else if (sb.ameacas.length) itens.push({ texto: 'GSB: LISTADO', tipo: 'fail' });
+        else itens.push({ texto: 'GSB: NÃO LISTADO', tipo: 'pass' });
     }
     if (ssl && ssl.status !== 'em_andamento') {
         if (ssl.status === 'valido') itens.push({ texto: 'SSL: VÁLIDO', tipo: notaRuim(ssl.nota) ? 'warn' : 'pass' });
