@@ -126,7 +126,7 @@ Para testar sem um e-mail real, clique no ícone fora do webmail, depois em **Co
 ```
 ├── manifest.json    # Permissões, content scripts, compatibilidade com o Firefox
 ├── background.js    # Abre/fecha o painel lateral ou a janela independente; nota no ícone
-├── content.js       # Injetado no Gmail/Outlook: captura o e-mail, insere o painel e ajusta a largura
+├── content.js       # Gmail/Outlook: captura o e-mail, insere o painel e ajusta a largura
 ├── parser.js        # Extrai cabeçalhos, URLs, IP, autenticação, rota e anexos; sinais locais das URLs
 ├── window.html      # Interface do painel
 ├── window.js        # Módulos de análise, escore, ablação, IA, base de teste e exportação
@@ -135,7 +135,7 @@ Para testar sem um e-mail real, clique no ícone fora do webmail, depois em **Co
 ├── options.js       # Lógica das Opções: salvar, testar chaves e pedir permissões
 ├── config.js        # Valores padrão
 ├── icons/           # Ícones da extensão
-└── fonts/           # Fonte Plus Jakarta Sans (licença OFL)
+└── fonts/           # Fonte Plus Jakarta Sans
 ```
 
 ---
