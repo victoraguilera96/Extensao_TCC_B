@@ -18,7 +18,7 @@ Extensão de navegador que analisa e-mails abertos no **Gmail** e no **Outlook**
 
 | Módulo | O que verifica | Serviço |
 |---|---|---|
-| Links do e-mail | Sinais locais em cada URL (IP no lugar do domínio, credenciais na URL, porta incomum, HTTP sem TLS, punycode, excesso de subdomínios, encurtadores, links de download, código embutido) | Análise local |
+| Links do e-mail | Sinais locais em cada URL (IP no lugar do domínio, credenciais na URL, HTTP sem TLS, punycode, excesso de subdomínios, encurtadores, links de download, código embutido) | Análise local |
 | Safe Browsing | Se as URLs constam nas listas de ameaças do Google | Google Safe Browsing |
 | Certificado | Validade, emissor e idade do primeiro certificado do domínio | crt.sh (Certificate Transparency) |
 | Idade do domínio | Data de registro e registrador do domínio (domínios de phishing costumam ser recentes) | RDAP (rdap.org) |
